@@ -1,0 +1,9 @@
+{
+  "name": "星空 · staruniver",
+  "short_name": "星空",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "icons": []
+}

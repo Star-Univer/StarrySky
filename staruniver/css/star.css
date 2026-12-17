@@ -1,0 +1,218 @@
+/* ==========================================================================
+   星空站 · 新页面公共样式（2026-12-15 重整）
+   --------------------------------------------------------------------------
+   用于：天文学.html / 天文学-*.html / 群星.html
+   风格：深空蓝黑 + 蓝粉点缀 + 宋体标题。只引用下方令牌，不在这里写死颜色。
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #04070f;
+  --bg-2: #070d1a;
+  --panel: rgba(12, 20, 34, .72);
+  --panel-strong: rgba(14, 23, 39, .9);
+  --line: rgba(140, 180, 240, .18);
+  --line-strong: rgba(140, 180, 240, .34);
+
+  --ink: #e9f1ff;
+  --ink-dim: #93a8c7;
+  --ink-faint: #6c81a1;
+
+  --blue: #00AEEC;
+  --blue-soft: #7CC8EC;
+  --pink: #FFB8D8;
+
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  --ease: cubic-bezier(.22, .7, .2, 1);
+  --dur: 520ms;
+  --r: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1100px 640px at 14% -12%, rgba(32, 86, 156, .34), transparent 60%),
+    radial-gradient(900px 600px at 88% 4%, rgba(86, 60, 158, .30), transparent 62%),
+    radial-gradient(700px 520px at 50% 108%, rgba(20, 100, 150, .20), transparent 62%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* 细星点：只画一层，不做动画，页面自带质感 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 34% 62%, rgba(255,255,255,.42), transparent 100%),
+    radial-gradient(1px 1px at 66% 74%, rgba(255,255,255,.38), transparent 100%),
+    radial-gradient(1.4px 1.4px at 86% 52%, rgba(200, 224, 255,.42), transparent 100%),
+    radial-gradient(1px 1px at 24% 88%, rgba(255,255,255,.34), transparent 100%),
+    radial-gradient(1px 1px at 54% 34%, rgba(255,255,255,.36), transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 86%, rgba(255, 224, 190,.4), transparent 100%);
+  background-size: 620px 620px, 780px 780px, 560px 560px, 840px 840px, 700px 700px, 900px 900px, 660px 660px, 760px 760px;
+  opacity: .8;
+}
+
+/* ---------------- 顶栏 ---------------- */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  background: rgba(6, 11, 20, .82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-bar a, .top-bar button {
+  color: var(--ink-dim);
+  text-decoration: none;
+  font: inherit;
+  font-size: .82rem;
+  letter-spacing: .06em;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.top-bar a:hover, .top-bar button:hover { color: var(--blue-soft); }
+
+.top-bar .crumb {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: .1em;
+  font-size: .95rem;
+}
+
+.top-bar .grow { flex: 1 1 auto; }
+
+/* ---------------- 正文容器 ---------------- */
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 46px 22px 80px;
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-indent: .16em;
+  color: var(--ink);
+  text-shadow: 0 0 40px rgba(120, 180, 255, .22);
+}
+
+.page-sub {
+  margin: 10px 0 0;
+  font-size: .68rem;
+  letter-spacing: .32em;
+  text-indent: .32em;
+  color: var(--ink-faint);
+  font-family: var(--font-body);
+  text-transform: uppercase;
+}
+
+.page-lead {
+  margin: 26px 0 0;
+  font-size: .95rem;
+  color: var(--ink-dim);
+  line-height: 2;
+}
+
+.card {
+  margin-top: 22px;
+  padding: 22px 22px 18px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: .92rem;
+  letter-spacing: .05em;
+  color: var(--blue-soft);
+}
+
+.card p { margin: 8px 0; font-size: .88rem; color: var(--ink-dim); }
+
+.card ul { margin: 8px 0 4px; padding-left: 1.15em; }
+
+.card li { margin: 5px 0; font-size: .86rem; color: var(--ink-dim); }
+
+.card a { color: var(--blue-soft); text-decoration: none; border-bottom: 1px solid rgba(124, 200, 236, .28); }
+
+.card a:hover { color: var(--pink); border-color: var(--pink); }
+
+.muted { color: var(--ink-faint); font-size: .76rem; }
+
+.pill {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 200, 236, .28);
+  color: var(--blue-soft);
+  font-size: .68rem;
+  letter-spacing: .06em;
+}
+
+.cite {
+  color: var(--ink-faint);
+  font-size: .7rem;
+}
+
+footer.page-foot {
+  position: relative;
+  z-index: 1;
+  padding: 0 22px 40px;
+  text-align: center;
+  font-size: .68rem;
+  letter-spacing: .12em;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 32px 16px 64px; }
+  .card { padding: 18px 16px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}

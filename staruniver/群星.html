@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群星 · 太阳系与深空天体 | 星空</title>
+<meta name="description" content="星空站 · 群星：太阳系八大行星、矮行星、卫星，银河系、仙女星系、星团与星云。">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="stylesheet" href="css/star.css?v=20261215">
+<style>
+  .views {
+    position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; margin: 26px 0 8px;
+  }
+  .view-btn {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(12, 22, 38, .6); color: var(--ink-dim);
+    font: inherit; font-size: .8rem; letter-spacing: .08em; cursor: pointer;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .view-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+  .view-btn.is-on {
+    color: #04121c; background: linear-gradient(135deg, var(--blue-soft), var(--pink));
+    border-color: transparent; font-weight: 800;
+  }
+  .space-wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 20px 60px; }
+  .space {
+    position: relative; width: 100%; border-radius: 22px; border: 1px solid var(--line);
+    background: radial-gradient(600px 380px at 50% 42%, rgba(30, 80, 150, .22), transparent 68%), rgba(6, 12, 22, .55);
+    overflow: hidden;
+  }
+  .space svg { display: block; width: 100%; height: auto; }
+  .planet-hit { cursor: pointer; }
+  .label { fill: var(--ink-dim); font-size: 11px; font-family: var(--font-body); pointer-events: none; }
+  .orbit-line { fill: none; stroke: rgba(140, 180, 240, .18); stroke-width: 1; }
+  .orbit-dwarf { fill: none; stroke: rgba(140, 180, 240, .10); stroke-width: 1; stroke-dasharray: 3 5; }
+  .belt { fill: none; stroke: rgba(200, 190, 160, .16); stroke-width: 7; stroke-dasharray: 1 7; }
+
+  .panel-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+  .data-card {
+    border-radius: 18px; border: 1px solid var(--line); background: var(--panel); padding: 18px 20px;
+  }
+  .data-card h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: .1em; }
+  .data-card .sub { font-size: .7rem; letter-spacing: .2em; color: var(--ink-faint); margin-bottom: 12px; }
+  .data-card p { margin: 8px 0; font-size: .85rem; color: var(--ink-dim); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin-top: 10px; }
+  .fact {
+    display: flex; justify-content: space-between; gap: 10px; padding: 6px 0;
+    border-bottom: 1px dashed rgba(140, 180, 240, .14); font-size: .78rem;
+  }
+  .fact b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .fact span { color: var(--ink-dim); text-align: right; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(12, 22, 38, .55); color: var(--ink-dim);
+    font: inherit; font-size: .74rem; cursor: pointer;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--line-strong); }
+  .chip.is-on { color: var(--ink); border-color: var(--blue-soft); }
+  .legend { margin-top: 14px; font-size: .7rem; color: var(--ink-faint); letter-spacing: .05em; text-align: center; }
+  .list-card {
+    border-radius: 18px; border: 1px solid var(--line); background: var(--panel); padding: 15px 18px;
+  }
+  .list-card h3 { margin: 0 0 10px; font-size: .86rem; color: var(--blue-soft); }
+  .list-card li { font-size: .8rem; color: var(--ink-dim); margin: 6px 0; cursor: pointer; }
+  .list-card li:hover { color: var(--ink); }
+  .list-card li.is-on { color: var(--pink); }
+  .moon-list { margin: 8px 0 0; padding-left: 1.1em; }
+  .moon-list li { font-size: .78rem; color: var(--ink-dim); margin: 4px 0; }
+  .moon-list b { color: var(--blue-soft); font-weight: 600; }
+  @media (max-width: 820px) {
+    .panel-row { grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .view-btn { padding: 7px 13px; font-size: .76rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <a href="index.html">← 返回首页</a>
+  <span class="crumb">群星</span>
+  <span class="grow"></span>
+  <a href="天文学.html">天文学</a>
+  <a href="古星图.html">古星图</a>
+</header>
+
+<main class="space-wrap">
+  <h1 class="page-title" style="text-align:center;">群星</h1>
+  <p class="page-sub" style="text-align:center;">CELESTIAL BODIES</p>
+
+  <div class="views" role="tablist" aria-label="切换天区">
+    <button class="view-btn is-on" type="button" data-view="solar">太阳系</button>
+    <button class="view-btn" type="button" data-view="milkyway">银河系</button>
+    <button class="view-btn" type="button" data-view="andromeda">仙女星系</button>
+    <button class="view-btn" type="button" data-view="clusters">星团</button>
+    <button class="view-btn" type="button" data-view="nebula">星云</button>
+  </div>
+
+  <div class="space" id="space"></div>
+
+  <div class="panel-row" id="panelRow">
+    <div class="data-card" id="dataCard"></div>
+    <div class="list-card" id="listCard"></div>
+  </div>
+
+  <p class="legend">数据取 NASA 行星事实表量级（示意值）；点击天体 / 列表项查看详情。</p>
+</main>
+
+<footer class="page-foot">星空 · staruniver</footer>
+
+<script>
+/* ==========================================================================
+   群星页（丰富版）
+   --------------------------------------------------------------------------
+   只画 SVG，不引任何库、不用 WebGL —— 渲染量小，手机也不卡。
+   五个视图：太阳系 / 银河系 / 仙女星系 / 星团 / 星云。
+   ========================================================================== */
+(function () {
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var space = document.getElementById('space');
+  var dataCard = document.getElementById('dataCard');
+  var listCard = document.getElementById('listCard');
+
+  /* ----------------------------- 太阳系数据 ----------------------------- */
+  var SOLAR = [
+    {
+      key: 'sun', name: '太阳', en: 'Sun', color: '#ffcc66', r: 24, a: 0, theta: 0, orbit: 'sun',
+      facts: [['类型', 'G2V 主序星'], ['直径', '1,392,700 km'], ['质量', '1.989×10³⁰ kg'],
+              ['表面温度', '约 5,500 ℃'], ['核心温度', '约 1,500 万 ℃'], ['年龄', '约 46 亿年']],
+      intro: '太阳系唯一的恒星，占太阳系总质量的 99.86%；核心每秒钟把约 6 亿吨氢聚变成氦。',
+      moons: []
+    },
+    {
+      key: 'mercury', name: '水星', en: 'Mercury', color: '#b9b3a8', r: 5, a: 58, theta: 35,
+      facts: [['直径', '4,879 km'], ['质量', '3.30×10²³ kg'], ['轨道半长轴', '0.39 AU'],
+              ['公转周期', '88 天'], ['自转周期', '58.6 天'], ['卫星数', '0'],
+              ['表面温度', '−173 ~ 427 ℃'], ['大气', '几乎无']],
+      intro: '离太阳最近、体积最小的行星；没有大气保护，昼夜温差是太阳系里最大的。',
+      moons: []
+    },
+    {
+      key: 'venus', name: '金星', en: 'Venus', color: '#e6c98b', r: 8, a: 88, theta: 120,
+      facts: [['直径', '12,104 km'], ['质量', '4.87×10²⁴ kg'], ['轨道半长轴', '0.72 AU'],
+              ['公转周期', '225 天'], ['自转周期', '243 天（逆向）'], ['卫星数', '0'],
+              ['表面温度', '约 465 ℃'], ['大气', 'CO₂ 96%，浓密']],
+      intro: '地球的“姊妹星”，浓密二氧化碳大气造成强烈温室效应，也是夜空中最亮的行星。',
+      moons: []
+    },
+    {
+      key: 'earth', name: '地球', en: 'Earth', color: '#5aa9e6', r: 9, a: 122, theta: 210,
+      facts: [['直径', '12,742 km'], ['质量', '5.97×10²⁴ kg'], ['轨道半长轴', '1 AU'],
+              ['公转周期', '365.25 天'], ['自转周期', '23 小时 56 分'], ['卫星数', '1'],
+              ['平均温度', '约 15 ℃'], ['大气', 'N₂ 78%，O₂ 21%']],
+      intro: '已知唯一有生命的行星；71% 的表面被液态水覆盖，磁场保护着大气层。',
+      moons: [['月球', '太阳系第五大卫星，潮汐锁定，始终以同一面朝向地球']]
+    },
+    {
+      key: 'mars', name: '火星', en: 'Mars', color: '#d1653a', r: 7, a: 158, theta: 300,
+      facts: [['直径', '6,779 km'], ['质量', '6.42×10²³ kg'], ['轨道半长轴', '1.52 AU'],
+              ['公转周期', '687 天'], ['自转周期', '24.6 小时'], ['卫星数', '2'],
+              ['平均温度', '约 −63 ℃'], ['大气', 'CO₂ 95%，稀薄']],
+      intro: '红色星球，拥有太阳系最高的火山奥林匹斯山（约 22 km）和最大的峡谷水手谷。',
+      moons: [['火卫一 Phobos', '轨道正在缓慢降低，未来可能撞上火星或碎裂成环'],
+              ['火卫二 Deimos', '火星较小的卫星，表面较平滑']]
+    },
+    {
+      key: 'jupiter', name: '木星', en: 'Jupiter', color: '#d8b48a', r: 16, a: 205, theta: 70,
+      facts: [['直径', '139,820 km'], ['质量', '1.90×10²⁷ kg'], ['轨道半长轴', '5.20 AU'],
+              ['公转周期', '11.86 年'], ['自转周期', '9.9 小时'], ['卫星数', '95+'],
+              ['云顶温度', '约 −145 ℃'], ['大气', 'H₂ / He 为主']],
+      intro: '太阳系最大的行星，拥有著名的大红斑与太阳系最强的行星磁场。',
+      moons: [['木卫一 Io', '太阳系火山活动最剧烈的天体，表面布满硫磺'],
+              ['木卫二 Europa', '冰壳下可能存在海洋，生命探测热点'],
+              ['木卫三 Ganymede', '太阳系最大的卫星，直径比水星还大'],
+              ['木卫四 Callisto', '表面布满古老撞击坑，几乎无地质活动']]
+    },
+    {
+      key: 'saturn', name: '土星', en: 'Saturn', color: '#e3d2a3', r: 13, a: 252, theta: 170,
+      facts: [['直径', '116,460 km'], ['质量', '5.68×10²⁶ kg'], ['轨道半长轴', '9.58 AU'],
+              ['公转周期', '29.46 年'], ['自转周期', '10.7 小时'], ['卫星数', '146+'],
+              ['云顶温度', '约 −178 ℃'], ['密度', '0.69 g/cm³（小于水）']],
+      intro: '以巨大而明亮的光环著称；光环主要由冰粒组成，厚度只有几十米到一公里。',
+      moons: [['土卫六 Titan', '有浓厚大气与液态甲烷湖泊'],
+              ['土卫二 Enceladus', '冰下海洋，南极喷出水汽羽流'],
+              ['土卫五 Rhea', '土星第二大卫星，冰质表面'],
+              ['土卫八 Iapetus', '一面亮一面暗的“阴阳脸”卫星']]
+    },
+    {
+      key: 'uranus', name: '天王星', en: 'Uranus', color: '#9fd8e0', r: 10, a: 294, theta: 250,
+      facts: [['直径', '50,724 km'], ['质量', '8.68×10²⁵ kg'], ['轨道半长轴', '19.2 AU'],
+              ['公转周期', '84 年'], ['自转周期', '17.2 小时'], ['卫星数', '27+'],
+              ['云顶温度', '约 −224 ℃'], ['自转轴倾角', '97.8°（几乎躺平）']],
+      intro: '冰巨星，自转轴几乎躺平，像在轨道上“滚”着走；大气中的甲烷让它呈现青色。',
+      moons: [['天卫三 Titania', '天王星最大卫星'],
+              ['天卫四 Oberon', '表面有大型撞击坑'],
+              ['天卫五 Miranda', '地形破碎，有高达 20 km 的悬崖']]
+    },
+    {
+      key: 'neptune', name: '海王星', en: 'Neptune', color: '#5b7fe0', r: 10, a: 336, theta: 20,
+      facts: [['直径', '49,244 km'], ['质量', '1.02×10²⁶ kg'], ['轨道半长轴', '30.1 AU'],
+              ['公转周期', '164.8 年'], ['自转周期', '16.1 小时'], ['卫星数', '14+'],
+              ['云顶温度', '约 −214 ℃'], ['风速', '可达 2,100 km/h']],
+      intro: '最外侧大行星，拥有太阳系最快的风；由数学计算预测后于 1846 年被发现。',
+      moons: [['海卫一 Triton', '逆行轨道，可能是被捕获的柯伊伯带天体，有氮气喷泉']]
+    }
+  ];
+
+  /* 矮行星：单独一组，画在更外侧的虚线上 */
+  var DWARFS = [
+    {
+      key: 'ceres', name: '谷神星', en: 'Ceres', color: '#b9b3a8', r: 4, a: 150, theta: 230,
+      facts: [['类型', '矮行星 / 小行星带'], ['直径', '939 km'], ['轨道半长轴', '2.77 AU'],
+              ['公转周期', '4.6 年'], ['卫星数', '0']],
+      intro: '小行星带中最大的天体，也是唯一位于小行星带的矮行星；表面有冰与盐。'
+    },
+    {
+      key: 'pluto', name: '冥王星', en: 'Pluto', color: '#c9a98f', r: 4, a: 372, theta: 140,
+      facts: [['类型', '矮行星 / 柯伊伯带'], ['直径', '2,377 km'], ['轨道半长轴', '39.5 AU'],
+              ['公转周期', '248 年'], ['卫星数', '5']],
+      intro: '1930 年发现，2006 年被国际天文学联合会重新定义为矮行星；新视野号 2015 年飞越。'
+    },
+    {
+      key: 'eris', name: '阋神星', en: 'Eris', color: '#cbd6e8', r: 4, a: 392, theta: 55,
+      facts: [['类型', '矮行星 / 离散盘'], ['直径', '2,326 km'], ['轨道半长轴', '67.8 AU'],
+              ['公转周期', '558 年'], ['卫星数', '1']],
+      intro: '质量比冥王星还大，它的发现直接促成了“矮行星”这个分类。'
+    }
+  ];
+
+  /* 彗星（示意，画在一条大椭圆上） */
+  var COMET = {
+    key: 'halley', name: '哈雷彗星', en: 'Halley', color: '#cfeeff', r: 3,
+    facts: [['类型', '周期彗星'], ['轨道周期', '约 76 年'], ['近日点', '0.586 AU'],
+            ['上次回归', '1986 年'], ['下次回归', '2061 年']],
+    intro: '人类记录最多的彗星之一；中国史书从公元前 240 年就有记载。'
+  };
+
+  /* ----------------------------- 银河系 / 星系 ----------------------------- */
+  var GALAXIES = {
+    milkyway: {
+      title: '银河系', en: 'Milky Way',
+      stats: [['类型', '棒旋星系 (SBbc)'], ['直径', '约 10 万光年'], ['恒星数', '1000–4000 亿'],
+              ['太阳位置', '距银心约 2.6 万光年'], ['太阳公转', '约 2.3 亿年一圈'], ['年龄', '约 136 亿年']],
+      intro: '我们所在的星系。夏季夜空横贯天际的银河，就是它的盘面从内部看去的样子。',
+      list: [
+        ['银心', '人马座 A* —— 一个约 400 万倍太阳质量的超大质量黑洞'],
+        ['银盘', '恒星与气体集中的扁盘，直径约 10 万光年'],
+        ['旋臂', '英仙臂、天鹅臂、盾牌-半人马臂、人马臂…'],
+        ['银晕', '球状星团与古老恒星组成的球形区域'],
+        ['银核', '中央棒状结构，长约 2.7 万光年']
+      ]
+    },
+    andromeda: {
+      title: '仙女星系', en: 'Andromeda · M31',
+      stats: [['类型', '旋涡星系 (SA(s)b)'], ['距离', '约 254 万光年'], ['直径', '约 22 万光年'],
+              ['恒星数', '约 1 万亿'], ['视星等', '3.4（肉眼可见）'], ['运动', '正与银河系接近']],
+      intro: '本星系群中最大的星系，肉眼可见的最遥远天体之一；约 40 亿年后将与银河系相遇并合并。',
+      list: [
+        ['M31', '仙女星系主星系，直径约为银河系的 2 倍'],
+        ['M32', '仙女星系的致密椭圆伴星系'],
+        ['M110', '仙女星系的另一个伴星系'],
+        ['大麦哲伦云', '银河系的卫星星系，距离 16 万光年'],
+        ['小麦哲伦云', '银河系的卫星星系，距离 20 万光年']
+      ]
+    }
+  };
+
+  /* ----------------------------- 星团 ----------------------------- */
+  var CLUSTERS = [
+    ['M13 武仙座球状星团', '约 30 万颗恒星', '距地球约 2.5 万光年，北半球最壮丽的球状星团之一，年龄约 116 亿年。'],
+    ['半人马座 ω', '约 1000 万颗恒星', '银河系最大的球状星团，距离约 1.7 万光年，可能是一个被吞并矮星系的残留核心。'],
+    ['M45 昴星团', '约 1000 颗恒星', '距地球约 444 光年，肉眼可见 6–7 颗，也叫“七姐妹星团”。'],
+    ['毕星团', '约 300 颗恒星', '距地球约 153 光年，是离我们最近的疏散星团之一。'],
+    ['M44 鬼星团', '约 1000 颗恒星', '巨蟹座中的疏散星团，距地球约 610 光年，中国古代称“积尸气”。'],
+    ['M3', '约 50 万颗恒星', '猎犬座球状星团，距地球约 3.4 万光年。'],
+    ['M15', '约 10 万颗恒星', '飞马座球状星团，核心可能有中等质量黑洞。'],
+    ['M92', '约 30 万颗恒星', '武仙座球状星团，距地球约 2.7 万光年。']
+  ];
+
+  /* ----------------------------- 星云 ----------------------------- */
+  var NEBULAE = [
+    ['M42 猎户座大星云', '发射星云 · 1344 光年', '距地球约 1344 光年的恒星形成区，肉眼可见，是天文摄影最热门目标之一。'],
+    ['M1 蟹状星云', '超新星遗迹 · 6500 光年', '1054 年超新星爆发后的遗迹，中国古代史书有详细记录。'],
+    ['M16 鹰状星云', '发射星云 · 7000 光年', '哈勃著名的“创生之柱”就在这里。'],
+    ['M57 环状星云', '行星状星云 · 2300 光年', '一颗类太阳恒星死亡后抛出的气体外壳。'],
+    ['NGC 2237 玫瑰星云', '发射星云 · 5200 光年', '外形像一朵玫瑰的恒星形成区。'],
+    ['马头星云', '暗星云 · 1500 光年', '猎户座中的暗星云，背后被明亮发射星云照亮。'],
+    ['M8 礁湖星云', '发射星云 · 4100 光年', '人马座中的明亮星云，直径约 110 光年。'],
+    ['M27 哑铃星云', '行星状星云 · 1360 光年', '狐狸座中的行星状星云，中心是一颗白矮星。'],
+    ['船底座星云', '发射星云 · 7500 光年', '银河系中最大的电离氢区之一，包含超巨星海山二。']
+  ];
+
+  /* ----------------------------- 工具 ----------------------------- */
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function orbital(cx, cy, a, theta) {
+    var rad = theta * Math.PI / 180;
+    return { x: cx + a * Math.cos(rad), y: cy + a * Math.sin(rad) * 0.46 };
+  }
+  function factsHtml(facts) {
+    return '<div class="facts">' + facts.map(function (f) {
+      return '<div class="fact"><b>' + f[0] + '</b><span>' + f[1] + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function chipRow(list, key) {
+    return '<div class="chips">' + list.map(function (x) {
+      return '<button class="chip' + (x.key === key ? ' is-on' : '') + '" type="button" data-key="' + x.key + '">' + x.name + '</button>';
+    }).join('') + '</div>';
+  }
+
+  /* ----------------------------- 太阳系视图 ----------------------------- */
+  var W = 900, H = 520, CX = 450, CY = 260;
+
+  function renderSolar() {
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': '太阳系示意图' });
+    svg.innerHTML = '<defs>'
+      + '<radialGradient id="sunGlow"><stop offset="0" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#ffb347" stop-opacity=".45"/><stop offset="100%" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'
+      + '<filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+      + '</defs>';
+
+    /* 小行星带 */
+    svg.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: 176, ry: 176 * 0.46, class: 'belt' }));
+
+    /* 八大行星轨道 */
+    SOLAR.slice(1).forEach(function (p) {
+      svg.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: p.a, ry: p.a * 0.46, class: 'orbit-line' }));
+    });
+    /* 矮行星轨道 */
+    DWARFS.forEach(function (p) {
+      svg.appendChild(svgEl('ellipse', { cx: CX, cy: CY, rx: p.a, ry: p.a * 0.46, class: 'orbit-dwarf' }));
+    });
+
+    /* 太阳 */
+    svg.appendChild(svgEl('circle', { cx: CX, cy: CY, r: 58, fill: 'url(#sunGlow)' }));
+    var sun = svgEl('circle', { cx: CX, cy: CY, r: 20, fill: '#ffd166', class: 'planet-hit', tabindex: '0' });
+    sun.setAttribute('data-key', 'sun');
+    svg.appendChild(sun);
+
+    /* 行星 */
+    SOLAR.slice(1).forEach(function (p) {
+      var pos = orbital(CX, CY, p.a, p.theta);
+      var c = svgEl('circle', { cx: pos.x, cy: pos.y, r: p.r, fill: p.color, class: 'planet-hit', tabindex: '0' });
+      c.setAttribute('data-key', p.key);
+      svg.appendChild(c);
+      var t = svgEl('text', { x: pos.x, y: pos.y + p.r + 13, 'text-anchor': 'middle', class: 'label' });
+      t.textContent = p.name;
+      svg.appendChild(t);
+    });
+
+    /* 矮行星 */
+    DWARFS.forEach(function (p) {
+      var pos = orbital(CX, CY, p.a, p.theta);
+      var c = svgEl('circle', { cx: pos.x, cy: pos.y, r: p.r, fill: p.color, class: 'planet-hit', tabindex: '0', opacity: .9 });
+      c.setAttribute('data-key', p.key);
+      svg.appendChild(c);
+      var t = svgEl('text', { x: pos.x, y: pos.y + p.r + 12, 'text-anchor': 'middle', class: 'label', 'font-size': '9' });
+      t.textContent = p.name;
+      svg.appendChild(t);
+    });
+
+    space.innerHTML = '';
+    space.appendChild(svg);
+    show('sun');
+  }
+
+  /* ----------------------------- 详情卡 ----------------------------- */
+  function findBody(key) {
+    var all = SOLAR.concat(DWARFS, [COMET]);
+    for (var i = 0; i < all.length; i++) if (all[i].key === key) return all[i];
+    return null;
+  }
+
+  function show(key) {
+    var p = findBody(key);
+    if (!p) return;
+    var moons = (p.moons && p.moons.length)
+      ? '<h3 style="margin-top:16px;font-size:.84rem;color:var(--blue-soft)">主要卫星</h3><ul class="moon-list">'
+        + p.moons.map(function (m) { return '<li><b>' + m[0] + '</b> — ' + m[1] + '</li>'; }).join('') + '</ul>'
+      : '';
+    dataCard.innerHTML =
+      '<h2>' + p.name + ' <span style="font-size:.7rem;color:var(--ink-faint);letter-spacing:.16em;">' + p.en + '</span></h2>'
+      + '<div class="sub">' + (p === SOLAR[0] ? '恒星' : (p.key === 'pluto' || p.key === 'ceres' || p.key === 'eris' ? '矮行星' : '行星')) + '</div>'
+      + '<p>' + p.intro + '</p>' + factsHtml(p.facts) + moons;
+
+    listCard.innerHTML =
+      '<h3>太阳系 · 行星</h3>' + chipRow(SOLAR, key)
+      + '<h3 style="margin-top:14px;">矮行星</h3>' + chipRow(DWARFS, key)
+      + '<h3 style="margin-top:14px;">已选</h3><ul class="moon-list"><li><b>' + p.name + '</b> ' + p.en + '</li></ul>';
+  }
+
+  /* ----------------------------- 星系视图 ----------------------------- */
+  function renderGalaxy(kind) {
+    var g = GALAXIES[kind];
+    var svg = svgEl('svg', { viewBox: '0 0 900 460', role: 'img', 'aria-label': g.title + '示意图' });
+    svg.innerHTML = '<defs><radialGradient id="core"><stop offset="0" stop-color="#fff3d0"/><stop offset="55%" stop-color="#ffcf8a" stop-opacity=".45"/><stop offset="100%" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs>';
+    var cx = 450, cy = 230;
+    svg.appendChild(svgEl('ellipse', { cx: cx, cy: cy, rx: 380, ry: 122, fill: 'none', stroke: 'rgba(140,180,240,.12)' }));
+    svg.appendChild(svgEl('ellipse', { cx: cx, cy: cy, rx: 300, ry: 96, fill: 'none', stroke: 'rgba(140,180,240,.10)' }));
+    for (var arm = 0; arm < 2; arm++) {
+      var pts = '';
+      for (var i = 0; i < 60; i++) {
+        var t = i / 59;
+        var ang = arm * Math.PI + t * 5.2;
+        var rr = 25 + t * 330;
+        var x = cx + Math.cos(ang) * rr;
+        var y = cy + Math.sin(ang) * rr * 0.36;
+        pts += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      svg.appendChild(svgEl('path', {
+        d: pts, fill: 'none',
+        stroke: kind === 'andromeda' ? 'rgba(180,160,255,.5)' : 'rgba(120,190,255,.5)',
+        'stroke-width': 9, 'stroke-linecap': 'round', opacity: .55
+      }));
+    }
+    svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 80, fill: 'url(#core)' }));
+    svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 12, fill: '#fff6dc' }));
+    space.innerHTML = '';
+    space.appendChild(svg);
+
+    dataCard.innerHTML = '<h2>' + g.title + '</h2><div class="sub">' + g.en + '</div><p>' + g.intro + '</p>' + factsHtml(g.stats);
+    listCard.innerHTML = '<h3>' + g.title + ' · 结构</h3><ul>' +
+      g.list.map(function (x) { return '<li><b style="color:var(--blue-soft)">' + x[0] + '</b> — ' + x[1] + '</li>'; }).join('') + '</ul>';
+  }
+
+  /* ----------------------------- 通用列表视图 ----------------------------- */
+  function renderList(view, items, title, iconClass) {
+    /* 顶部画一片示意星空 */
+    var svg = svgEl('svg', { viewBox: '0 0 900 300', role: 'img', 'aria-label': title + '示意图' });
+    svg.innerHTML = '<defs><radialGradient id="gl"><stop offset="0" stop-color="#cfe4ff" stop-opacity=".32"/><stop offset="100%" stop-color="#cfe4ff" stop-opacity="0"/></radialGradient></defs>';
+    var centers = view === 'clusters'
+      ? [[170, 150, 95], [450, 150, 130], [730, 150, 95]]
+      : [[170, 150, 95], [370, 150, 90], [600, 150, 110], [780, 150, 80]];
+    centers.forEach(function (c) {
+      svg.appendChild(svgEl('circle', { cx: c[0], cy: c[1], r: c[2], fill: 'url(#gl)' }));
+      for (var i = 0; i < 55; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var rr = Math.pow(Math.random(), 1.6) * c[2];
+        svg.appendChild(svgEl('circle', {
+          cx: c[0] + Math.cos(ang) * rr, cy: c[1] + Math.sin(ang) * rr,
+          r: 0.8 + Math.random() * 1.5, fill: '#eaf2ff', opacity: 0.45 + Math.random() * 0.5
+        }));
+      }
+    });
+    space.innerHTML = '';
+    space.appendChild(svg);
+
+    var cur = 0;
+    function card(i) {
+      var it = items[i];
+      dataCard.innerHTML = '<h2>' + it[0] + '</h2><div class="sub">' + it[1] + '</div><p>' + it[2] + '</p>';
+      listCard.innerHTML = '<h3>' + title + '（点击查看）</h3><ul>' +
+        items.map(function (x, k) { return '<li data-i="' + k + '" class="' + (k === i ? 'is-on' : '') + '"><b style="color:var(--blue-soft)">' + x[0] + '</b></li>'; }).join('') + '</ul>';
+    }
+    listCard.onclick = function (e) {
+      var li = e.target.closest ? e.target.closest('li[data-i]') : null;
+      if (li) { cur = +li.getAttribute('data-i'); card(cur); }
+    };
+    card(0);
+  }
+
+  /* ----------------------------- 视图切换 ----------------------------- */
+  function setView(view) {
+    document.querySelectorAll('.view-btn').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-view') === view);
+    });
+    if (view === 'solar') {
+      renderSolar();
+    } else if (view === 'milkyway' || view === 'andromeda') {
+      renderGalaxy(view);
+    } else if (view === 'clusters') {
+      renderList('clusters', CLUSTERS, '代表星团');
+    } else {
+      renderList('nebula', NEBULAE, '代表星云');
+    }
+    document.getElementById('panelRow').style.display = '';
+  }
+
+  document.querySelectorAll('.view-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+  });
+
+  /* 点击事件 */
+  document.getElementById('panelRow').addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if (chip) { show(chip.getAttribute('data-key')); return; }
+    var hit = e.target.closest ? e.target.closest('.planet-hit') : null;
+    if (hit) show(hit.getAttribute('data-key'));
+  });
+  space.addEventListener('click', function (e) {
+    var hit = e.target.closest ? e.target.closest('.planet-hit') : null;
+    if (hit) show(hit.getAttribute('data-key'));
+  });
+
+  renderSolar();
+})();
+</script>
+</body>
+</html>

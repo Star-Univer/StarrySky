@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天文学 · 轨道关系网 | 星空</title>
+<meta name="description" content="星空站 · 天文学的轨道关系网：历史、代表人物、职业、研究院、知识、观测、宇宙学、天体力学、天文摄影。">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="stylesheet" href="css/star.css?v=20261215">
+<style>
+  /* ---------------------------------------------------------------
+     天文学 · 轨道关系网
+     中心球「天文学」固定；周围球各自公转。
+     周期按开普勒第三定律：T 与 r^1.5 成正比（高轨低速长周期）。
+     --------------------------------------------------------------- */
+  .orbit-section {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 58px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 14px 44px;
+  }
+
+  .orbit-head {
+    text-align: center;
+    margin: 14px 0 6px;
+  }
+
+  .orbit-head h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4.6vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: .22em;
+    text-indent: .22em;
+  }
+
+  .orbit-head p {
+    margin: 10px 0 0;
+    font-size: .72rem;
+    letter-spacing: .28em;
+    text-indent: .28em;
+    color: var(--ink-faint);
+  }
+
+  .stage {
+    position: relative;
+    width: min(92vw, 720px);
+    height: min(92vw, 720px);
+    max-height: calc(100vh - 190px);
+    margin-top: 8px;
+    touch-action: manipulation;
+  }
+
+  /* 三条轨道圆 */
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px dashed var(--line);
+    pointer-events: none;
+  }
+
+  .ball {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border-radius: 50%;
+    text-decoration: none;
+    color: var(--ink);
+    background: radial-gradient(circle at 34% 28%, rgba(90, 150, 230, .30), rgba(12, 22, 40, .92) 72%);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 0 22px rgba(40, 110, 190, .22), inset 0 0 18px rgba(80, 160, 240, .10);
+    transform: translate(-50%, -50%);
+    transition: border-color .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+    will-change: transform;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .ball:hover, .ball:focus-visible {
+    border-color: var(--blue-soft);
+    box-shadow: 0 0 30px rgba(0, 174, 236, .42), inset 0 0 22px rgba(120, 190, 255, .18);
+  }
+
+  .ball .name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: .04em;
+    font-size: var(--label, 15px);
+    white-space: nowrap;
+  }
+
+  .ball .num {
+    font-size: 10px;
+    letter-spacing: .06em;
+    color: var(--ink-dim);
+    white-space: nowrap;
+  }
+
+  .ball.is-core {
+    width: 120px;
+    height: 120px;
+    cursor: default;
+    background: radial-gradient(circle at 34% 26%, rgba(120, 200, 255, .38), rgba(14, 26, 46, .96) 72%);
+    border-color: rgba(124, 200, 236, .5);
+    box-shadow: 0 0 46px rgba(0, 174, 236, .32), inset 0 0 26px rgba(120, 190, 255, .14);
+  }
+
+  .ball.is-core .name {
+    font-size: 20px;
+    letter-spacing: .14em;
+    text-indent: .14em;
+  }
+
+  .ball.is-core .num { font-size: 11px; }
+
+  /* 球上的小光点 */
+  .ball::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 26% 22%, rgba(255, 255, 255, .55), transparent 34%);
+    pointer-events: none;
+    opacity: .5;
+  }
+
+  .orbit-note {
+    margin-top: 20px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(8, 14, 26, .6);
+    font-size: .7rem;
+    letter-spacing: .06em;
+    color: var(--ink-dim);
+  }
+
+  .orbit-note b { color: var(--blue-soft); font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .ball.is-core { width: 92px; height: 92px; }
+    .ball.is-core .name { font-size: 16px; }
+    .orbit-note { text-align: center; line-height: 1.9; border-radius: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ball { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <a href="index.html">← 返回首页</a>
+  <span class="crumb">天文学</span>
+  <span class="grow"></span>
+  <a href="群星.html">群星</a>
+  <a href="古星图.html">古星图</a>
+</header>
+
+<section class="orbit-section">
+  <div class="orbit-head">
+    <h1>天文学</h1>
+    <p>ASTRONOMY · ORBITAL MAP</p>
+  </div>
+
+  <div class="stage" id="stage" aria-label="天文学主题轨道关系网">
+    <div class="ring" data-ring="1"></div>
+    <div class="ring" data-ring="2"></div>
+    <div class="ring" data-ring="3"></div>
+
+    <div class="ball is-core" id="coreBall" role="img" aria-label="天文学">
+      <span class="name">天文学</span>
+      <span class="num">9 个主题</span>
+    </div>
+
+    <!-- 球与链接由脚本按数据生成（保证尺寸/半径/周期一致） -->
+  </div>
+
+  <p class="orbit-note">
+    球的<strong>大小</strong>表示内容多少 · 轨道遵循 <b>高轨低速长周期</b>（T ∝ r<sup>1.5</sup>）· 悬停暂停，点击进入
+  </p>
+</section>
+
+<footer class="page-foot">星空 · staruniver</footer>
+
+<script>
+/* ==========================================================================
+   天文学轨道关系网
+   --------------------------------------------------------------------------
+   · 中心球固定不动
+   · 9 个主题球按三圈轨道分布；半径由大到小
+   · 公转周期 T = BASE * (r / rInner)^1.5  →  开普勒第三定律，"高轨低速长周期"
+   · 球直径 ∝ 该主题内容量（以下 size 是相对值）
+   ========================================================================== */
+(function () {
+  var STAGE = document.getElementById('stage');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 内容量（越多球越大）；ring: 1 内圈 / 2 中圈 / 3 外圈 */
+  var TOPICS = [
+    { key: '知识',     file: '天文学-知识.html',       size: 60, ring: 3 },
+    { key: '研究院',   file: '天文学-研究院.html',     size: 52, ring: 3 },
+    { key: '宇宙学',   file: '天文学-宇宙学.html',     size: 46, ring: 3 },
+    { key: '历史',     file: '天文学-历史.html',       size: 44, ring: 2 },
+    { key: '代表人物', file: '天文学-代表人物.html',   size: 42, ring: 2 },
+    { key: '观测',     file: '天文学-观测.html',       size: 40, ring: 2 },
+    { key: '天体力学', file: '天文学-天体力学.html',   size: 38, ring: 1 },
+    { key: '职业',     file: '天文学-职业.html',       size: 34, ring: 1 },
+    { key: '天文摄影', file: '天文学-天文摄影.html',   size: 32, ring: 1 }
+  ];
+
+  var STARTERS = [0, 132, 252, 36, 156, 276, 60, 180, 300]; // 起始角度错开，避免排成一直线
+
+  var balls = [];
+  var paused = false;
+  var t0 = performance.now();
+
+  function layout() {
+    var rect = STAGE.getBoundingClientRect();
+    var half = Math.min(rect.width, rect.height) / 2;
+    var core = Math.min(120, Math.round(half * 0.36));
+
+    STAGE.querySelectorAll('.ring').forEach(function (el) {
+      var k = parseInt(el.getAttribute('data-ring'), 10);
+      var rr = half * (k === 3 ? 0.92 : k === 2 ? 0.68 : 0.46);
+      el.style.width = (rr * 2) + 'px';
+      el.style.height = (rr * 2) + 'px';
+    });
+
+    TOPICS.forEach(function (tb, i) {
+      var rr = half * (tb.ring === 3 ? 0.92 : tb.ring === 2 ? 0.68 : 0.46);
+      var diameter = Math.round(tb.size * (half / 320) * 0.92);
+      diameter = Math.max(50, Math.min(diameter, 96));
+      var b = balls[i];
+      b.el.style.width = diameter + 'px';
+      b.el.style.height = diameter + 'px';
+      b.el.style.setProperty('--label', Math.max(11, Math.round(diameter / 5.2)) + 'px');
+      b.radius = rr;
+      b.period = 16 * Math.pow(Math.max(rr, 1) / (half * 0.46), 1.5); // 秒
+      if (reduce) {
+        var a = b.angle;
+        b.el.style.transform = 'translate(-50%,-50%) translate(' + (Math.cos(a) * rr).toFixed(1) + 'px,' + (Math.sin(a) * rr).toFixed(1) + 'px)';
+      }
+    });
+  }
+
+  var lastT = performance.now();
+
+  function tick(now) {
+    var dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    balls.forEach(function (b) {
+      /* 暂停时角度保持不变；恢复后接着走，不会跳回起点 */
+      if (!paused) b.angle += dt * (Math.PI * 2) / b.period;
+      var x = Math.cos(b.angle) * b.radius;
+      var y = Math.sin(b.angle) * b.radius;
+      b.el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    });
+    if (!reduce) requestAnimationFrame(tick);
+  }
+
+  /* 生成 9 个球 */
+  TOPICS.forEach(function (tb, i) {
+    var a = document.createElement('a');
+    a.className = 'ball';
+    a.href = tb.file;
+    a.setAttribute('aria-label', tb.key + '，进入该主题');
+    a.innerHTML = '<span class="name">' + tb.key + '</span><span class="num"></span>';
+    STAGE.appendChild(a);
+    var startDeg = STARTERS[i % STARTERS.length];
+    balls.push({ el: a, start: startDeg, angle: startDeg * Math.PI / 180, radius: 0, period: 16 });
+
+    a.addEventListener('mouseenter', function () { paused = true; });
+    a.addEventListener('mouseleave', function () { paused = false; });
+    a.addEventListener('focus', function () { paused = true; });
+    a.addEventListener('blur', function () { paused = false; });
+  });
+
+  layout();
+  window.addEventListener('resize', function () { layout(); });
+  if (!reduce) requestAnimationFrame(tick);
+
+  /* 悬停中心球也暂停，方便点击外部球 */
+  var coreEl = document.getElementById('coreBall');
+  if (coreEl) {
+    coreEl.addEventListener('mouseenter', function () { paused = true; });
+    coreEl.addEventListener('mouseleave', function () { paused = false; });
+  }
+})();
+</script>
+
+</body>
+</html>
