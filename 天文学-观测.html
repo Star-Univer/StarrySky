@@ -25,6 +25,13 @@
   .lab-btn:hover { color: var(--ink); border-color: var(--line-strong); }
   .lab-btn.primary { border-color: transparent; background: linear-gradient(135deg, var(--blue-soft), var(--pink)); color: #04121c; font-weight: 800; }
   @media (max-width: 720px) { .lab-wrap { grid-template-columns: 1fr; } .lab-sky-box canvas { height: 220px; } }
+  /* ===== 新手观星三件事 ===== */
+  .first-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .first-card { padding: 14px 15px; border-radius: 14px; border: 1px solid var(--line); background: rgba(10, 18, 32, .5); }
+  .first-num { margin: 0 0 6px; font-size: .56rem; letter-spacing: .18em; color: var(--blue-soft); }
+  .first-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: .96rem; letter-spacing: .05em; color: var(--ink); }
+  .first-card p { margin: 0; font-size: .74rem; line-height: 1.8; color: var(--ink-dim); }
+  @media (max-width: 720px) { .first-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -393,6 +400,15 @@
       <li><b>安全与备选</b>：结伴出行、告知行程、带足照明与通讯设备；注意地面、水边、车辆和野生动物；太阳观测单独设立安全检查，确认滤镜、寻星镜盖和旁人位置。天气突变时立即收器材并撤离。</li>
       <li><b>复盘</b>：观测结束后花几分钟总结：哪些目标成功、哪些失败、原因是什么、下次要带什么或学什么。可以写下当夜最满意的一幅素描或一次记录，长期积累后回看，会看到自己观测能力的明显成长。</li>
     </ul>
+  </section>
+
+  <section class="card" id="firstSteps">
+    <h2>新手观星三件事</h2>
+    <div class="first-grid">
+      <article class="first-card"><p class="first-num">01 / FIND YOUR SKY</p><h3>先找一片暗夜</h3><p>尽量远离强光，给眼睛 15–20 分钟适应黑暗。避开直射灯光，查看天气与云量，并注意安全。</p></article>
+      <article class="first-card"><p class="first-num">02 / START WITH BRIGHT STARS</p><h3>从亮星与星座开始</h3><p>用肉眼寻找北斗七星、猎户座、夏季大三角等醒目标志。先认图案，再尝试理解它们在天空中的位置。</p></article>
+      <article class="first-card"><p class="first-num">03 / BRING BINOCULARS</p><h3>双筒望远镜就很棒</h3><p>一副普通双筒镜就能看到月球环形山、昴星团与许多星野细节。观察时尽量保持稳定。</p></article>
+    </div>
   </section>
 
   <section class="card" id="skyLab">

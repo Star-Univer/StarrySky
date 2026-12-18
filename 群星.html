@@ -139,6 +139,28 @@
     .obj-modal-art { min-height: 150px; font-size: 3rem; }
     .obj-modal-facts { grid-template-columns: 1fr; }
   }
+
+  /* ===== 图鉴 2026-12-19 升级：选择器 / 分页 / 卡片补充 ===== */
+  .catalog-head-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .catalog-select { height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(8, 14, 26, .75); color: var(--ink); font: inherit; font-size: .76rem; outline: none; }
+  .catalog-select:focus { border-color: var(--line-strong); }
+  .catalog-filters { margin-bottom: 12px; }
+  .catalog-count-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; font-size: .7rem; letter-spacing: .04em; color: var(--ink-faint); }
+  .catalog-pagination { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+  .catalog-page { min-width: 34px; height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(12, 22, 38, .5); color: var(--ink-dim); font: inherit; font-size: .76rem; cursor: pointer; }
+  .catalog-page:hover:not(:disabled) { color: var(--ink); border-color: var(--line-strong); }
+  .catalog-page.is-on { color: #04121c; background: linear-gradient(135deg, var(--blue-soft), var(--pink)); border-color: transparent; font-weight: 800; }
+  .catalog-page:disabled { opacity: .35; cursor: default; }
+  .catalog-gap { color: var(--ink-faint); padding: 0 2px; }
+  .obj-card { min-height: 232px; }
+  .obj-en { margin: 0 0 5px !important; font-size: .6rem !important; letter-spacing: .1em; color: var(--ink-faint) !important; -webkit-line-clamp: 1 !important; }
+  .obj-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .obj-meta span { padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(140, 180, 240, .16); font-size: .56rem; color: var(--ink-faint); }
+  .obj-orb.constellation { width: 10px; height: 10px; transform: rotate(var(--rot, 0deg)); background: #eaf2ff; box-shadow: 18px -12px 0 0 #eaf2ff, -16px 10px 0 0 #cfe2ff, 8px 22px 0 0 #eaf2ff, 26px 12px 0 0 #b8d4ff, 0 0 18px rgba(150, 190, 255, .5); }
+  .obj-orb.constellation::before { content: ""; position: absolute; left: -18px; top: -13px; width: 64px; height: 50px; border-top: 1px solid rgba(148, 185, 255, .5); border-left: 1px solid rgba(148, 185, 255, .35); border-bottom: 1px solid rgba(148, 185, 255, .45); border-radius: 40% 60% 50% 55%; transform: rotate(-10deg); }
+  .obj-orb.phenom { width: 58px; height: 58px; background: radial-gradient(circle at 30% 30%, #ffd6f5, #c084fc 55%, #3a1c5a) !important; box-shadow: inset -10px -8px 18px rgba(0, 0, 0, .45), 0 0 24px rgba(230, 150, 255, .35) !important; }
+  .obj-modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .obj-tag { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(140, 180, 240, .2); font-size: .62rem; color: var(--ink-dim); }
 </style>
 </head>
 <body>
@@ -173,36 +195,45 @@
   <p class="legend">数据取 NASA 行星事实表量级（示意值）；点击天体 / 列表项查看详情。</p>
 
   <!-- ===== 星体图鉴：从参考站拆分汲取，融入本页 ===== -->
-  <section class="catalog" id="catalog" aria-label="星体图鉴">
+  <section class="catalog" id="catalog" aria-label="星空图鉴">
     <div class="catalog-head">
       <div>
-        <p class="catalog-eyebrow">STAR CATALOG</p>
-        <h2 class="catalog-title">星体图鉴</h2>
-        <p class="catalog-sub">121 个天体 · 搜一搜，点开看细节，喜欢就收藏</p>
+        <p class="catalog-eyebrow">THE CELESTIAL ATLAS</p>
+        <h2 class="catalog-title">星空图鉴</h2>
+        <p class="catalog-sub">160 个天体与天区 · 搜索、筛选、排序，点开看细节，喜欢就收藏</p>
       </div>
-      <button class="catalog-all" id="catalogAll" type="button">显示全部 ↗</button>
+      <div class="catalog-head-btns">
+        <button class="catalog-all" id="catalogRandom" type="button">随机一个 ✦</button>
+        <button class="catalog-all" id="catalogExport" type="button">↓ 导出 CSV</button>
+        <button class="catalog-all" id="catalogReset" type="button">↺ 重置筛选</button>
+      </div>
     </div>
     <div class="catalog-tools">
       <label class="catalog-search">
         <span aria-hidden="true">⌕</span>
-        <input id="catalogSearch" type="search" placeholder="搜索：土星 / 仙女座 / 黑洞…" autocomplete="off" aria-label="搜索天体">
+        <input id="catalogSearch" type="search" placeholder="搜索：天狼星 / M31 / 猎户座 / 流星雨…" autocomplete="off" aria-label="搜索天体">
       </label>
-      <div class="catalog-filters" id="catalogFilters">
-        <button class="catalog-chip is-on" data-cat="all" type="button">全部</button>
-        <button class="catalog-chip" data-cat="planet" type="button">行星</button>
-        <button class="catalog-chip" data-cat="star" type="button">恒星</button>
-        <button class="catalog-chip" data-cat="galaxy" type="button">星系</button>
-        <button class="catalog-chip" data-cat="nebula" type="button">星云</button>
-        <button class="catalog-chip" data-cat="moon" type="button">卫星</button>
-        <button class="catalog-chip" data-cat="constellation" type="button">星座</button>
-        <button class="catalog-chip" data-cat="fav" type="button">收藏</button>
-      </div>
+      <select class="catalog-select" id="catalogType" aria-label="按类型筛选"><option value="all">全部类型</option></select>
+      <select class="catalog-select" id="catalogSort" aria-label="排序方式">
+        <option value="name">名称排序</option>
+        <option value="category">按类别</option>
+        <option value="type">按类型</option>
+        <option value="bright">按视星等</option>
+      </select>
     </div>
+    <div class="catalog-filters" id="catalogFilters">
+      <button class="catalog-chip is-on" data-cat="all" type="button">全部</button>
+      <button class="catalog-chip" data-cat="stars" type="button">恒星</button>
+      <button class="catalog-chip" data-cat="constellations" type="button">星座</button>
+      <button class="catalog-chip" data-cat="solar" type="button">太阳系</button>
+      <button class="catalog-chip" data-cat="deep" type="button">深空天体</button>
+      <button class="catalog-chip" data-cat="phenomena" type="button">天象</button>
+      <button class="catalog-chip" data-cat="fav" type="button">收藏</button>
+    </div>
+    <div class="catalog-count-line"><span id="catalogCount">正在加载图鉴…</span><span>点击卡片查看详情 ↗</span></div>
     <div class="catalog-grid" id="catalogGrid"></div>
-    <p class="catalog-empty" id="catalogEmpty" hidden>没有找到匹配的天体，换个关键词试试。</p>
-    <div class="catalog-more-wrap">
-      <button class="catalog-more" id="catalogMore" type="button">加载更多 ＋</button>
-    </div>
+    <p class="catalog-empty" id="catalogEmpty" hidden>没有找到匹配的天体，换个关键词或重置筛选。</p>
+    <div class="catalog-pagination" id="catalogPagination"></div>
   </section>
 </main>
 
@@ -610,8 +641,11 @@
       <p class="obj-modal-sub" id="objModalSub"></p>
       <p class="obj-modal-desc" id="objModalDesc"></p>
       <div class="obj-modal-facts" id="objModalFacts"></div>
+      <div class="obj-modal-tags" id="objModalTags"></div>
       <div class="obj-modal-actions">
         <button class="obj-btn obj-btn-fav" id="objModalFav" type="button">♡ 收藏</button>
+        <button class="obj-btn" id="objModalRelated" type="button">同类下一个 →</button>
+        <button class="obj-btn" id="objModalCopy" type="button">复制链接</button>
         <button class="obj-btn" type="button" data-obj-close>继续探索</button>
       </div>
     </div>

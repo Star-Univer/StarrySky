@@ -198,6 +198,14 @@
   .read-done { padding: 8px 18px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(135deg, var(--blue-soft), var(--pink)); color: #04121c; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
   @media (max-width: 760px) { .learn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .learn-grid { grid-template-columns: 1fr; } }
+  .learn-path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+  .path-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 15px; border-radius: 14px; border: 1px solid var(--line); background: rgba(10, 17, 32, .5); text-decoration: none; color: var(--ink); transition: border-color .3s var(--ease), transform .3s var(--ease); }
+  .path-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+  .path-card span { font-size: .58rem; letter-spacing: .2em; color: var(--blue-soft); }
+  .path-card b { font-family: var(--font-display); font-size: .98rem; letter-spacing: .06em; }
+  .path-card em { font-style: normal; font-size: .72rem; line-height: 1.75; color: var(--ink-dim); }
+  .path-card i { margin-top: 4px; font-style: normal; font-size: .68rem; color: var(--pink); }
+  @media (max-width: 700px) { .learn-path-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -261,7 +269,17 @@
       <button class="daily-btn ghost" id="saveFact" type="button">♡ 收藏</button>
     </div>
   </div>
+
+  <div class="learn-paths">
+    <p class="learn-eyebrow" style="margin:20px 0 8px">THREE ROUTES · 三条入门路线</p>
+    <div class="learn-path-grid">
+      <a class="path-card" href="天文学-观测.html"><span>01 · 认星入门</span><b>先认识今晚的天空</b><em>从方位、星等与四季星空开始，学会用肉眼认出亮星与星座。</em><i>去读观测篇 →</i></a>
+      <a class="path-card" href="天文学-历史.html"><span>02 · 历史线索</span><b>我们如何知道</b><em>沿着观测、模型与证据的线索，把天文学史读成一条有因果的链条。</em><i>读历史档案 + 模型对比 →</i></a>
+      <a class="path-card" href="天文学-宇宙学.html"><span>03 · 宇宙尺度</span><b>从恒星到宇宙</b><em>从恒星的一生到星系与宇宙膨胀，建立一幅整体的宇宙图景。</em><i>走进宇宙学 →</i></a>
+    </div>
+  </div>
 </section>
+
 
 <div class="read-modal" id="readModal" hidden>
   <div class="read-modal-bg" data-read-close></div>

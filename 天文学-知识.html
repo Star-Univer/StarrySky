@@ -7,6 +7,14 @@
 <meta name="description" content="天文学与天体物理：课程、教材、概念与应用。">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="stylesheet" href="css/star.css?v=20261215">
+<style>
+  /* ===== 术语表（合并两版图鉴词典） ===== */
+  .glossary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .glossary-item { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 18, 32, .45); }
+  .glossary-item strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: .9rem; color: var(--blue-soft); letter-spacing: .06em; }
+  .glossary-item span { font-size: .76rem; line-height: 1.8; color: var(--ink-dim); }
+  @media (max-width: 640px) { .glossary-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -1016,6 +1024,12 @@
   </section>
 
 
+  <section class="card" id="glossary">
+    <h2>星空小词典</h2>
+    <p>23 个最常用的概念：读观测、读图鉴、读文章时遇到它们，可以先回来查一眼。</p>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </section>
+
   <section class="card">
     <h2>引用与延伸阅读</h2>
     <ul>
@@ -1035,5 +1049,15 @@
 </main>
 
 <footer class="page-foot">星空 · staruniver</footer>
+<script src="assets/glossary.js"></script>
+<script>
+(function () {
+  var host = document.getElementById('glossaryGrid');
+  if (!host || !window.GLOSSARY) return;
+  host.innerHTML = window.GLOSSARY.map(function (g) {
+    return '<div class="glossary-item"><strong>' + g.term + '</strong><span>' + g.definition + '</span></div>';
+  }).join('');
+})();
+</script>
 </body>
 </html>
