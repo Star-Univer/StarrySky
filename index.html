@@ -435,21 +435,70 @@
 
         <!-- ---------- 第一屏：星空 ---------- -->
         <section class="hero">
+          <div class="hero-nebula" aria-hidden="true"></div>
           <div class="hero-glow" aria-hidden="true"></div>
 
           <div class="hero-inner">
-            <h1 class="hero-title">星空</h1>
+            <p class="hero-eyebrow">A LITTLE CLOSER TO THE COSMOS</p>
+
+            <h1 class="hero-title">星空<br><span class="hero-title-accent"><span id="welcomeText"></span></span><span class="typed-cursor">_</span></h1>
+
             <div class="hero-line" aria-hidden="true"></div>
-          </div>
 
-          <div class="welcome-stage">
-            <div class="welcome-wrap">
-              <span class="welcome-text" id="welcomeText"></span><span class="typed-cursor">_</span>
+            <p class="hero-desc">不需要望远镜，也不需要天文学学位。<br>从今晚抬头认出一颗星开始。</p>
+
+            <div class="hero-actions">
+              <a class="hero-btn hero-btn--primary" href="天文学.html">开始探索 <span aria-hidden="true">↗</span></a>
+              <a class="hero-btn" href="古星图.html">打开星空全图</a>
             </div>
+
+            <p class="hero-note"><i aria-hidden="true"></i>三垣二十八宿 · 天文学九卷 · 太阳系到星云</p>
           </div>
 
-          
+          <div class="hero-art" aria-hidden="true">
+            <svg class="hero-orbit" viewBox="0 0 460 460" role="img" aria-label="月亮与轨道">
+              <defs>
+                <radialGradient id="heroMoon" cx="35%" cy="30%" r="78%">
+                  <stop offset="0" stop-color="#fff9ea"/>
+                  <stop offset="62%" stop-color="#efe2c6"/>
+                  <stop offset="100%" stop-color="#b9a98c"/>
+                </radialGradient>
+                <radialGradient id="heroHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="rgba(150,140,255,.20)"/>
+                  <stop offset="60%" stop-color="rgba(90,80,180,.10)"/>
+                  <stop offset="100%" stop-color="rgba(20,20,60,0)"/>
+                </radialGradient>
+              </defs>
+              <circle cx="230" cy="230" r="210" fill="url(#heroHalo)"/>
+              <g fill="none" stroke="rgba(185,205,255,.22)" stroke-width="1.2">
+                <ellipse cx="268" cy="204" rx="176" ry="64" transform="rotate(-18 268 204)"/>
+                <ellipse cx="248" cy="240" rx="146" ry="52" transform="rotate(10 248 240)"/>
+              </g>
+              <circle cx="272" cy="152" r="54" fill="url(#heroMoon)"/>
+              <circle cx="254" cy="140" r="9" fill="rgba(140,128,104,.30)"/>
+              <circle cx="288" cy="170" r="6" fill="rgba(140,128,104,.24)"/>
+              <circle cx="130" cy="242" r="9" fill="#cdb8ff"/>
+              <circle cx="130" cy="242" r="17" fill="none" stroke="rgba(205,184,255,.35)"/>
+              <circle cx="382" cy="316" r="2.6" fill="#ffffff"/>
+              <circle cx="410" cy="128" r="1.8" fill="#cfe0ff"/>
+              <circle cx="70" cy="150" r="1.6" fill="#ffffff"/>
+              <circle cx="318" cy="384" r="2" fill="#ffe6c4"/>
+            </svg>
+
+            <aside class="hero-invite">
+              <span>YOUR INVITATION</span>
+              <b>慢一分钟，抬头看。</b>
+              <p>头顶上的东西，比你想象的更多。</p>
+            </aside>
+          </div>
         </section>
+
+        <div class="hero-ticker" role="note">
+          <span>✦ 三垣二十八宿</span>
+          <span>✦ 天文学九卷</span>
+          <span>✦ 太阳系 · 银河系 · 星云</span>
+          <span>✦ 从甘德到 FAST</span>
+        </div>
 
         
 

@@ -5717,3 +5717,285 @@ html[data-bg-style="orig"] .seg-btn[data-bg="orig"] {
     transition: none;
   }
 }
+
+
+/* ==========================================================================
+   29. 首页首屏（2026-12-18）
+   --------------------------------------------------------------------------
+   参考 Starry Night Sky：左文右图、超大衬线标题、eyebrow 小标、
+   两个胶囊按钮、底部一行"事实条"。原来的"星空 / 欢迎"居中式保留为
+   标题第一行 + 第二行打字机，但布局换成了左对齐的编辑式排版。
+   ========================================================================== */
+
+.page[data-page="home"] {
+  display: flex;
+  flex-direction: column;
+}
+
+.page[data-page="home"] .hero {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 56px);
+  text-align: left;
+  padding: clamp(26px, 5vh, 56px) clamp(20px, 5vw, 76px) 18px;
+  overflow: visible;
+}
+
+.page[data-page="home"] .hero .hero-inner {
+  align-items: flex-start;
+  text-align: left;
+  gap: 0;
+  max-width: 580px;
+  z-index: 3;
+}
+
+.hero-eyebrow {
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: .68rem;
+  letter-spacing: .22em;
+  color: var(--blue-soft, #9ac8ff);
+  text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: .6;
+}
+
+.page[data-page="home"] .hero .hero-title {
+  margin: 0 !important;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 6.6vw, 5.4rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: .06em;
+  text-align: left;
+  color: #f3efff;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #f3efff;
+  filter: drop-shadow(0 8px 34px rgba(120, 150, 255, .28));
+}
+
+.hero-title-accent {
+  display: inline-block;
+  background: linear-gradient(100deg, #9ac8ff 0%, #c8b4ff 55%, #f4b4e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  min-height: 1.1em;
+}
+
+.page[data-page="home"] .hero .hero-line {
+  width: 64px;
+  height: 1px;
+  margin: 22px 0 18px;
+  background: linear-gradient(90deg, transparent, #7fb0ff, transparent);
+  animation: none;
+}
+
+.hero-desc {
+  margin: 0 0 26px;
+  max-width: 30em;
+  font-size: clamp(.92rem, 1.4vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--text-muted, #b3b2cb);
+  font-family: var(--font-body, system-ui, sans-serif);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(211, 208, 255, .18);
+  background: rgba(21, 23, 48, .65);
+  color: #f3efff;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: .86rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s var(--ease-soft), border-color .25s ease, background .25s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 180, 255, .45);
+  background: rgba(40, 44, 90, .7);
+}
+
+.hero-btn--primary {
+  border-color: transparent;
+  color: #0a1022;
+  font-weight: 800;
+  background: linear-gradient(100deg, #9ae6ff 0%, #9ac8ff 42%, #c8b4ff 100%);
+  box-shadow: 0 12px 32px rgba(130, 140, 255, .25);
+}
+
+.hero-btn--primary:hover {
+  background: linear-gradient(100deg, #a9ecff 0%, #a8d2ff 42%, #d2c2ff 100%);
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: .72rem;
+  letter-spacing: .05em;
+  color: var(--text-muted, #8b90ac);
+  font-family: var(--font-body, system-ui, sans-serif);
+}
+
+.hero-note i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a9efd1;
+  box-shadow: 0 0 10px rgba(169, 239, 209, .9);
+  font-style: normal;
+}
+
+/* 右侧插画 */
+.page[data-page="home"] .hero .hero-art {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-orbit {
+  width: min(100%, 430px);
+  height: auto;
+  animation: heroFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroFloat {
+  from { transform: translateY(-6px); }
+  to   { transform: translateY(8px); }
+}
+
+.hero-invite {
+  position: absolute;
+  right: 2%;
+  bottom: 4%;
+  max-width: 232px;
+  padding: 14px 18px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(211, 208, 255, .16);
+  background: rgba(15, 17, 38, .72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  text-align: left;
+}
+
+.hero-invite span {
+  display: block;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: .58rem;
+  letter-spacing: .2em;
+  color: #9ac8ff;
+  margin-bottom: 6px;
+}
+
+.hero-invite b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: .92rem;
+  letter-spacing: .06em;
+  color: #f3efff;
+  margin-bottom: 4px;
+}
+
+.hero-invite p {
+  margin: 0;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: .72rem;
+  line-height: 1.7;
+  color: #a9aed0;
+}
+
+/* 底部一行事实条 */
+.hero-ticker {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 42px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(211, 208, 255, .09);
+  border-bottom: 1px solid rgba(211, 208, 255, .09);
+  background: rgba(8, 10, 24, .35);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  color: #8b90ac;
+}
+
+@media (max-width: 860px) {
+  .page[data-page="home"] .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px 12px;
+    gap: 8px;
+  }
+  .page[data-page="home"] .hero .hero-art { display: none; }
+  .hero-ticker { gap: 6px 18px; font-size: .62rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit { animation: none; }
+}
+
+
+/* ==========================================================================
+   30. 首页首屏：星云底图
+   --------------------------------------------------------------------------
+   素材：站主给的一张星云图（已裁掉左下角水印）。
+   用法：放在 hero 底层，椭圆遮罩只留右侧和中间 —
+   文字仍然落在深色底上，读起来不吃力。原背景星野仍然透在外面。
+   ========================================================================== */
+.hero-nebula {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/nebula-hero.jpg") center / cover no-repeat;
+  opacity: .46;
+  filter: blur(1.4px) saturate(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 74% 88% at 70% 42%, rgba(0, 0, 0, 1) 26%, rgba(0, 0, 0, 0) 80%);
+  mask-image: radial-gradient(ellipse 74% 88% at 70% 42%, rgba(0, 0, 0, 1) 26%, rgba(0, 0, 0, 0) 80%);
+}
+
+@media (max-width: 860px) {
+  .hero-nebula {
+    opacity: .32;
+    -webkit-mask-image: radial-gradient(ellipse 110% 80% at 50% 40%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 85%);
+    mask-image: radial-gradient(ellipse 110% 80% at 50% 40%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 85%);
+  }
+}
