@@ -62,6 +62,12 @@ window.SkyDeck = (function () {
   /* ------------------------------------------------------- 建立三层星野 DOM */
   function build(host) {
     if (!host || state.built) return;
+    /* 2026-12-15：全站只保留原版星空（.sky-orig），不再加载三层大图。
+       这里直接早退，省掉 sky-deep/mid/near 共 1.6MB 的无声请求。 */
+    if ((root.getAttribute('data-bg-style') || 'orig') === 'orig') {
+      state.built = true;
+      return;
+    }
     state.built = true;
     state.reduced = prefersReduced();
 

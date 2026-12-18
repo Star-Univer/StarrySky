@@ -1685,9 +1685,118 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
   }
 }
 
-  </style>
+  
+  /* ==========================================================================
+     2026-12-15 重整：夜晚不再用"暖褐纸"，改成本站的深空蓝黑 + 蓝粉。
+     只覆盖黑夜主题；宣纸的白天主题逻辑保留（全站已强制黑夜，不会走到）。
+     ========================================================================== */
+  html[data-user-color-scheme="dark"] {
+    --paper-0: #08111f;
+    --paper-1: #060d19;
+    --paper-2: #04070f;
+    --page-glow: #0d1c30;
+
+    --ink-0: #eef5ff;
+    --ink-1: #d4e1f5;
+    --ink-2: #a9bcd8;
+    --ink-3: #7f93ad;
+
+    --line: rgba(140, 180, 240, .20);
+    --line-strong: rgba(140, 180, 240, .36);
+    --seal: #7CC8EC;
+    --seal-deep: #FFB8D8;
+    --gold: #9fd6ff;
+
+    --head-bg: linear-gradient(180deg, rgba(10, 18, 32, .97), rgba(6, 12, 22, .94));
+    --side-bg: linear-gradient(180deg, rgba(9, 17, 30, .92), rgba(6, 12, 22, .88));
+    --detail-bg: linear-gradient(180deg, rgba(10, 18, 32, .98), rgba(6, 12, 22, .99));
+    --foot-bg: linear-gradient(180deg, rgba(9, 17, 30, .97), rgba(6, 12, 22, .98));
+    --pane-bg: rgba(8, 15, 27, .97);
+    --surface: rgba(150, 190, 255, .05);
+    --surface-2: rgba(150, 190, 255, .07);
+    --quote-bg: rgba(150, 190, 255, .07);
+    --input-bg: rgba(150, 190, 255, .06);
+    --hover: rgba(124, 200, 236, .14);
+    --active: rgba(124, 200, 236, .22);
+    --table-head-bg: #12233c;
+    --table-head-ink: #eef5ff;
+    --row-alt: rgba(150, 190, 255, .035);
+    --mark-bg: #1d3a5c;
+    --mark-ink: #eef5ff;
+    --stage-bg: radial-gradient(ellipse at 50% 40%, rgba(30, 58, 98, .55), rgba(4, 8, 16, .2) 72%);
+    --shadow: rgba(0, 0, 0, .72);
+    --inset-highlight: rgba(255, 255, 255, .05);
+    --scroll-thumb: rgba(140, 180, 240, .28);
+    --scroll-thumb-hover: rgba(140, 180, 240, .45);
+  }
+
+  /* SVG 星图里的硬编码颜色跟着换成蓝色系（原来是黑/褐） */
+  html[data-user-color-scheme="dark"] .paper-stage svg > rect[fill="url(#ck-paper)"] { fill: #071021; }
+  html[data-user-color-scheme="dark"] .paper-stage svg > rect[fill="#f3ead6"] { fill: #0e1c30; opacity: .22; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-grid line { stroke: #34507a; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-sphere polyline,
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-sphere ellipse { stroke: #4a6f9e; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-frame rect { stroke: #5a82b4; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-ink .ink-tier { fill: #cfe0f5; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-mz-stars circle { fill: #eaf3ff; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-mz-line { stroke: #7fa8e0; stroke-opacity: .5; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-mz:hover .chart-mz-line,
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-mz.is-lit .chart-mz-line { stroke: #a8d4ff; stroke-opacity: 1; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-mz-name { fill: #e6f0ff; stroke: #071021; stroke-opacity: .9; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-title text[fill="#231c14"] { fill: #eaf3ff; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-title text[fill="#6a5537"] { fill: #a9bcd8; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-title text[fill="#8a2f22"] { fill: #ffb8d8; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect { stroke: #7CC8EC; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .ast-name { fill: #e6f0ff; stroke: #071021; stroke-opacity: .9; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .ring-label { fill: #dbe8fb; fill-opacity: .92; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .ring-label:hover,
+  html[data-user-color-scheme="dark"] .paper-stage svg .ring-label.is-lit { fill: #a8d4ff; fill-opacity: 1; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .asterism .ast-ring[stroke="#a8482f"] { stroke: #ff9a7a; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .asterism .ast-ring[stroke="#2f6a58"] { stroke: #6fd0ad; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .asterism .ast-ring[stroke="#8c5a20"] { stroke: #9fd6ff; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .ast-stars circle[fill="#a8482f"] { fill: #ff9a7a; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .ast-stars circle[fill="#2f6a58"] { fill: #6fd0ad; }
+  html[data-user-color-scheme="dark"] .paper-stage svg .ast-stars circle[fill="#8c5a20"] { fill: #9fd6ff; }
+
+  /* 标题统一宋体；夜间的纸张纹理去掉（那是宣纸才有意义） */
+  .ct-page-title, .chart-title, .glass-title, .head-title, .page-title, h1, h2 {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  }
+  html[data-user-color-scheme="dark"] body::before { opacity: 0; }
+  html[data-user-color-scheme="dark"] .color-toggle-btn { display: none !important; }
+
+</style>
   <!-- 全站日夜主题：必须尽早同步加载，第一帧才不会闪 -->
   <script src="js/theme.js"></script>
+
+<style>
+  /* ==========================================================================
+     2026-12-16：让星图成为主体（站主反馈：图太小、看不清）
+     --------------------------------------------------------------------------
+     原来的问题：
+       1) 右侧详解面板打开时，用 margin-right 把星图挤窄 440px；
+       2) 底部内容页 max-height 42vh，抢走了近一半屏幕高度；
+       3) 左侧目录 250px，也偏宽。
+     现在：
+       1) 详解面板改为浮层，不再挤图（图保持满宽）；
+       2) 底部内容页压到 24vh，且可在内部滚动；
+       3) 左侧目录 200px；
+       4) 星图填满舞台（min-width 0，宽度 100%），横向放不下再滚动/拖动。
+     ========================================================================== */
+  .paper-body { grid-template-columns: 200px minmax(0, 1fr); }
+  .paper-body.has-detail .paper-stage-wrap { margin-right: 0; }
+  .paper-stage .chart-root { width: 100%; min-width: 0; max-width: none; }
+  .paper-foot { max-height: 24vh; }
+  .paper-detail {
+    box-shadow: -24px 0 60px rgba(0, 0, 0, .45);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  @media (max-width: 900px) {
+    .paper-body { grid-template-columns: minmax(0, 1fr); }
+    .paper-foot { max-height: 32vh; }
+  }
+</style>
 </head>
 
 <body>
@@ -1709,6 +1818,8 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
         <input id="chartSearch" type="search" placeholder="检索星官：角宿 / 参宿 / 大火 / Antares"
           aria-label="检索星官" autocomplete="off" spellcheck="false" />
       </label>
+      <button class="paper-btn" id="zoomOut" type="button" aria-label="缩小星图" title="缩小星图">－</button>
+      <button class="paper-btn" id="zoomIn" type="button" aria-label="放大星图" title="放大星图">＋</button>
       <button class="paper-btn" id="btnRandom" type="button">随意一宿</button>
       <a class="paper-btn" href="index.html">← 返回星空</a>
     </div>
@@ -1790,6 +1901,22 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
       } else {
         setTimeout(boot, 200);
       }
+    })();
+  </script>
+
+  <script>
+    /* 星图缩放：100% 铺满宽度，可放大到 300% 或缩到 60% */
+    (function () {
+      var stage = document.getElementById('chartStage');
+      if (!stage) return;
+      var pct = 100;
+      function apply() {
+        var svg = stage.querySelector('.chart-root');
+        if (svg) { svg.style.width = pct + '%'; svg.style.minWidth = '0'; }
+      }
+      var zi = document.getElementById('zoomIn'), zo = document.getElementById('zoomOut');
+      if (zi) zi.addEventListener('click', function () { pct = Math.min(300, pct + 25); apply(); });
+      if (zo) zo.addEventListener('click', function () { pct = Math.max(60, pct - 25); apply(); });
     })();
   </script>
 </body>

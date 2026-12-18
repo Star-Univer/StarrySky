@@ -1162,6 +1162,16 @@
         color: var(--text-faint);
         opacity: .85;
       }
+
+  /* ---- 2026-12-15 重整：与首页统一（宋体标题、仅黑夜） ---- */
+  :root {
+    --font-display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  }
+  #themeBtn, .color-toggle-btn { display: none !important; }
+  .nav-logo span, h1, h2, h3, .top-title, .sec-title, .tab, .hero-title {
+    font-family: var(--font-display);
+  }
+
 </style>
   <!-- 英文标题 → 中文 的轻量翻译层（纯本地词表，不联网） -->
   <script src="js/news-lang.js"></script>
@@ -1190,10 +1200,7 @@
       <ul class="nav-links">
         <li><a href="index.html">首页</a></li>
         <li><a href="news.html" class="active">新闻</a></li>
-        <li><a href="古星图.html">古籍星图</a></li>
-        <li><a href="八字排盘.html">八字排盘</a></li>
-        <li><a href="黄道吉日.html">黄道吉日</a></li>
-        <li><a href="数独推理.html">数独推理</a></li>
+        <li><a href="古星图.html">古籍星图</a></li> <li><a href="天文学.html">天文学</a></li> <li><a href="群星.html">群星</a></li>
       </ul>
 
       <button class="nav-btn" id="themeBtn" type="button" aria-label="切换日夜模式" title="切换日夜模式">
@@ -2841,12 +2848,43 @@
         });
       }
 
+
+      /* ---------------------------------------------------------------
+       * 中国天文新闻（由 GitHub Actions 定时抓取，写入 data/cn-news.json）
+       *
+       * 为什么走"同源 JSON"而不是浏览器直接抓 RSS：
+       *   中文天文/航天站（国家航天局、载人航天、国台）都不带 CORS 头，
+       *   公共代理又全部失灵 —— 只有让 Actions 在服务器上抓，网页读自己的
+       *   文件才稳定。这里拿到后按"增量合并"塞进 state.all，和正常新闻一致。
+       * ------------------------------------------------------------- */
+      function loadCnJson() {
+        fetch('data/cn-news.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (arr) {
+            if (!Array.isArray(arr) || !arr.length) return;
+            var r = mergeNew(arr);
+            state.all = r.list;
+            if (r.added > 0) {
+              state.freshKeys = r.freshKeys;
+              state.freshStamp = (state.freshStamp || 0) + 1;
+              state.isPlaceholder = false;
+              state.isSnapshot = false;
+              state.staleData = false;
+            }
+            state.sourceCount = countSources(state.all);
+            renderTop();
+            renderView();
+            renderStats();
+          })['catch'](function () { /* 没生成过 JSON 也不影响其它源 */ });
+      }
+
       /* ------------------------------------------------------ 启动 */
       function init() {
         initTheme();
         bindTabs();
         bindPaste();
         $('refreshBtn').addEventListener('click', function () { refresh(true); });
+        loadCnJson();
 
         /* 先显示缓存（如果有），再后台刷新 —— 首屏不会空白 */
         var cache = readCache();

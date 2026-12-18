@@ -1,0 +1,45 @@
+# ============================================================================
+#  星空站 · 中国天文新闻定时抓取
+# ----------------------------------------------------------------------------
+#  做什么：每 6 小时在 GitHub 的机器上抓一次中文天文/航天新闻，
+#          写进 data/cn-news.json 并自动提交。
+#  为什么：中文天文站没有 CORS 头、公共代理又都挂了，
+#          只能让"服务器端"（Actions）抓，网页读同源 JSON。
+#  手动触发：仓库 Actions 页面 → 本工作流 → Run workflow
+# ============================================================================
+name: 更新中国天文新闻
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 抓取中文源
+        run: node scripts/fetch-cn-news.mjs
+
+      - name: 提交更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/cn-news.json
+          if git diff --staged --quiet; then
+            echo "没有新内容，跳过提交"
+          else
+            git commit -m "自动更新中国天文新闻"
+            git push
+          fi

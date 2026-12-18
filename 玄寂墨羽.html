@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme="dark">
+<html lang="zh-CN" data-default-color-scheme="dark" data-user-color-scheme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -749,7 +749,46 @@
         transition-duration: .001ms !important;
       }
     }
-  </style>
+  
+  /* ---- 2026-12-15 重整：与首页统一为黑夜星空风格 ---- */
+  :root {
+    color-scheme: dark;
+    --bg: #04070f;
+    --bg-card: rgba(12, 20, 34, .72);
+    --text: #e9f1ff;
+    --text-muted: #93a8c7;
+    --brand: #00AEEC;
+    --bili: #00AEEC;
+    --nav-bg: rgba(6, 11, 20, .86);
+    --nav-text: #e9f1ff;
+    --glass-bg: linear-gradient(155deg, rgba(20, 32, 54, .86) 0%, rgba(10, 18, 32, .78) 45%, rgba(14, 24, 42, .86) 100%);
+    --glass-border: rgba(140, 180, 240, .18);
+    --glass-shadow: 0 26px 60px -30px rgba(0, 0, 0, .65);
+    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, .08);
+    --glass-head-border: rgba(140, 180, 240, .18);
+    --glass-title: #e9f1ff;
+    --glass-sub: rgba(147, 168, 199, .78);
+    --glass-item-bg: rgba(255, 255, 255, .05);
+    --glass-item-border: rgba(140, 180, 240, .18);
+    --glass-item-text: #e9f1ff;
+    --glass-item-desc: #93a8c7;
+    --field-bg: rgba(255, 255, 255, .05);
+    --field-border: rgba(140, 180, 240, .18);
+    --btn-bg: rgba(255, 255, 255, .06);
+    --btn-border: rgba(140, 180, 240, .22);
+    --btn-text: #e9f1ff;
+    --sky-bg: radial-gradient(1100px 640px at 14% -12%, rgba(32, 86, 156, .34), transparent 60%),
+              radial-gradient(900px 600px at 88% 4%, rgba(86, 60, 158, .30), transparent 62%),
+              #04070f;
+  }
+  .color-toggle-btn { display: none !important; }
+  /* 标题统一宋体 */
+  .nav-title, .page-wrap h1, .page-wrap h2, .page-wrap h3,
+  .glass-title, .hero-title {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  }
+
+</style>
   <!-- 全站日夜主题：必须尽早同步加载，第一帧才不会闪 -->
   <script src="js/theme.js"></script>
 </head>

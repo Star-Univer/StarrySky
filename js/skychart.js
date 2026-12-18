@@ -150,7 +150,7 @@ window.SkyChart = (function () {
       .map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
   }
 
-  function show(key, scrollDetail) {
+  function show(key, scrollDetail, noOpen) {
     var d = LORE.MANSIONS[key];
     if (!d) return;
     activeXiu = key;
@@ -195,9 +195,16 @@ window.SkyChart = (function () {
     var locBtn = el.detail.querySelector('#ctLocate');
     if (locBtn) locBtn.addEventListener('click', function () { locate(key); });
 
-    el.detail.classList.add('show');
-    var host = detailHost();
-    if (host) host.classList.add('has-detail');
+    if (noOpen) {
+      /* 初始加载：只高亮星官、不弹详解面板 —— 让星图先铺满屏幕 */
+      el.detail.classList.remove('show');
+      var host0 = detailHost();
+      if (host0) host0.classList.remove('has-detail');
+    } else {
+      el.detail.classList.add('show');
+      var host = detailHost();
+      if (host) host.classList.add('has-detail');
+    }
     if (scrollDetail) el.detail.scrollTop = 0;
   }
 
@@ -326,18 +333,70 @@ window.SkyChart = (function () {
   }
 
   /** 把 SVG 源码塞进容器，并绑好交互 */
+  /** 把 SVG 源码塞进容器，并绑好交互（2026-12-16：分步渲染） */
   function injectChart(svgText) {
-    el.stage.innerHTML = svgText;
+    if (!svgText) return;
+
+    /* 性能：清理掉"墨点层"与纸纹滤镜。
+       5257 个 .ink-tier 圆点坐标都挤在 9×9 的角落里（看不见），
+       却足以让浏览器排版/合成崩掉；feTurbulence 纸纹在 2400×1900 上也很慢。
+       源文件已经清理过，这里再兜底一次，防止旧缓存。 */
+    svgText = svgText
+      .replace(/<g class="ink-tier"[^>]*>[\s\S]*?<\/g>/g, '')
+      .replace(/\sfilter="url\(#ck-paperNoise\)"/g, '');
+
+    var parsed = null;
+    try {
+      parsed = new DOMParser().parseFromString(svgText, 'image/svg+xml').documentElement;
+      if (parsed && parsed.querySelector && parsed.querySelector('parsererror')) parsed = null;
+    } catch (e) { parsed = null; }
+
+    if (!parsed || parsed.nodeName.toLowerCase() !== 'svg') {
+      /* 解析失败就用最原始的方式，至少能出来 */
+      el.stage.innerHTML = svgText;
+      el.stage.setAttribute('data-inlined', '1');
+      el.stage.classList.add('is-ready');
+      bindStageClicks();
+      bindStageDrag();
+      setTimeout(function () { if (el.stage.__skySyncPan) el.stage.__skySyncPan(); }, 0);
+      return;
+    }
+
+    /* 分步渲染：先把框架（底纸、圆、网格、三垣、标题）挂上，
+       再把 31 组星官每帧挂 4 组 —— 首屏不会一次塞进几百个节点。 */
+    var mz = parsed.querySelector('.chart-mansions');
+    var queue = [];
+    if (mz) {
+      Array.prototype.slice.call(mz.children).forEach(function (c) { queue.push(c); });
+      while (mz.firstChild) mz.removeChild(mz.firstChild);
+    }
+
+    el.stage.innerHTML = '';
+    el.stage.appendChild(parsed);
     el.stage.setAttribute('data-inlined', '1');
     el.stage.classList.add('is-ready');
     bindStageClicks();
     bindStageDrag();
 
-    /* 图刚插进来时尺寸还是旧的，等一帧再量：
-       这一步会决定要不要显示抓手、要不要把窄屏视野挪到图幅中间。 */
-    setTimeout(function () {
-      if (el.stage.__skySyncPan) el.stage.__skySyncPan();
-    }, 0);
+    var idx = 0;
+    var PER_FRAME = 4;
+    function pump() {
+      var stop = Math.min(idx + PER_FRAME, queue.length);
+      for (; idx < stop; idx++) mz.appendChild(queue[idx]);
+      if (idx < queue.length) {
+        /* 用 setTimeout 而不是 rAF：后台标签页里 rAF 会被浏览器节流甚至暂停，
+           分步渲染就停在半路（测试里只挂到 12 组）。setTimeout 不依赖可见性。 */
+        setTimeout(pump, 16);
+      } else {
+        if (activeXiu) highlightChart(activeXiu, true);
+        setTimeout(function () { if (el.stage.__skySyncPan) el.stage.__skySyncPan(); }, 0);
+      }
+    }
+    if (queue.length) pump();
+    else {
+      if (activeXiu) highlightChart(activeXiu, true);
+      setTimeout(function () { if (el.stage.__skySyncPan) el.stage.__skySyncPan(); }, 0);
+    }
   }
 
   /** 星图里的元素被点击 → 打开对应详解 */
@@ -706,7 +765,7 @@ window.SkyChart = (function () {
       buildTabs();
       inlineChart();
       bindSearch();
-      if (!activeXiu) show('角宿', false);
+      if (!activeXiu) show('角宿', false, true); /* 初始不弹面板，星图优先 */
     } else {
       inlineChart();
     }
@@ -826,7 +885,7 @@ window.SkyChart = (function () {
     built = true;
     buildSidebar();
     buildTabs();
-    if (!activeXiu) show('角宿', false);
+    if (!activeXiu) show('角宿', false, true);
   }
 
   if (doc.readyState === 'loading') {

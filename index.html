@@ -36,13 +36,22 @@
        翻译代码写了等于没写。 -->
   <script src="js/news-lang.js"></script>
   <script src="js/skydeck.js" defer></script>
-  <script src="js/starlore.js" defer></script>
-  <script src="js/skychart.js" defer></script>
   <!-- 全站日夜主题：必须尽早同步加载，第一帧才不会闪 -->
   <script src="js/theme.js"></script>
 </head>
 
 <body>
+  <!-- ===================== 开机启动页 =====================
+       站主需求：首次进入时展示名人名句。
+       每个会话只出现一次（sessionStorage），可点「跳过」。 -->
+  <div class="sky-boot" id="skyBoot" aria-hidden="true">
+    <div class="sky-boot-inner">
+      <p class="sky-boot-quote" id="bootQuote"></p>
+      <p class="sky-boot-author" id="bootAuthor"></p>
+    </div>
+    <button class="sky-boot-skip" id="bootSkip" type="button">跳过 · 进入星空</button>
+  </div>
+
 
   <script>
     /* =====================================================================
@@ -284,23 +293,8 @@
   <!-- ===================== 顶部导航 ===================== -->
 
   <div class="sky-field" id="skyField" aria-hidden="true">
-    <!-- 方案一「极简」：单独一张静态星空图。
-         默认隐藏，只有 html[data-bg-style="one"] 时才显示，
-         同时把方案二的三层星野关掉。 -->
-    <div class="sky-luxe" aria-hidden="true">
-      <div class="sky-const-track sky-const-track--slow">
-        <img src="assets/sky-min.svg" alt="" decoding="async" draggable="false">
-        <img src="assets/sky-min.svg" alt="" decoding="async" draggable="false">
-      </div>
-    </div>
-    <!-- 方案三「只有星座」：星星 + 二十八宿连线，没有星云和银河 -->
-    <div class="sky-const" aria-hidden="true">
-      <!-- 两张首尾相接：轨道缓慢左移就形成无缝漂移（和原始版的星野一样会动） -->
-      <div class="sky-const-track">
-        <img src="assets/sky-const.svg" alt="" decoding="async" draggable="false">
-        <img src="assets/sky-const.svg" alt="" decoding="async" draggable="false">
-      </div>
-    </div>
+
+
     <div class="sky-airglow"></div>
     <div class="sky-grain"></div>
     <div class="meteors" id="meteors"></div>
@@ -425,39 +419,12 @@
           <img class="nav-user-avatar" id="navUserAvatar" alt="" />
         </button>
 
-        <button class="color-toggle-btn" id="colorToggleBtn" aria-label="切换日夜模式" title="切换日夜模式">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z" fill="#ffffff" stroke="none" />
-            <path d="M14.3 7.1a4.6 4.6 0 0 0 1.9 5.6" stroke="#0a0e16" stroke-width="1.6" opacity=".35" />
-            <circle cx="18.6" cy="5.6" r="1.15" fill="#ffffff" stroke="none" />
-            <circle cx="21.2" cy="9.4" r="0.75" fill="#ffffff" stroke="none" />
-          </svg>
-
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.6" fill="#ffffff" stroke="none" />
-            <line x1="12" y1="1.8" x2="12" y2="4.2" />
-            <line x1="12" y1="19.8" x2="12" y2="22.2" />
-            <line x1="1.8" y1="12" x2="4.2" y2="12" />
-            <line x1="19.8" y1="12" x2="22.2" y2="12" />
-            <line x1="4.8" y1="4.8" x2="6.5" y2="6.5" />
-            <line x1="17.5" y1="17.5" x2="19.2" y2="19.2" />
-            <line x1="19.2" y1="4.8" x2="17.5" y2="6.5" />
-            <line x1="6.5" y1="17.5" x2="4.8" y2="19.2" />
-          </svg>
-        </button>
-      </div>
+        </div>
     </div>
   </nav>
 
-  <!-- ===== 古籍星图挂件：挂在任务栏下方的左上角 =====
-       站主明确要求它不在任务栏里，而是任务栏**下面**的左上角。 -->
-  <button class="chart-dot-btn" id="chartOpenBtn" type="button" aria-label="打开古籍星图 · 三垣二十八宿"
-    title="古籍星图 · 三垣二十八宿">
-    <span class="dot-core"></span>
-    <span class="dot-ring" aria-hidden="true"><i></i><i></i><i></i></span>
-  </button>
+  
+  
 
   <!-- ============================== 横向页面 ============================== -->
   <main class="stage">
@@ -481,48 +448,10 @@
             </div>
           </div>
 
-          <div class="arrow-down" id="arrowDown" role="button" tabindex="0" aria-label="向下滚动查看小工具">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 4v15" />
-              <path d="M19 12l-7 7-7-7" />
-            </svg>
-          </div>
+          
         </section>
 
-        <!-- ---------- 第二屏：小工具 ---------- -->
-        <section class="menu-section" id="menu">
-          <div class="menu-wrap">
-            <div class="menu-head">
-              <h2>小工具</h2>
-              <p>Toolbox</p>
-            </div>
-
-            <div class="tool-grid">
-              <a class="tool-box" href="比分计数.html" aria-label="进入比分计数工具">
-                <span class="tool-box-name">比分计数</span>
-                <span class="tool-box-desc">Score</span>
-              </a>
-              <a class="tool-box" href="八字排盘.html" aria-label="进入八字排盘工具">
-                <span class="tool-box-name">八字排盘</span>
-                <span class="tool-box-desc">Bazi</span>
-              </a>
-              <a class="tool-box" href="数独推理.html" aria-label="进入数独推理工具">
-                <span class="tool-box-name">数独推理</span>
-                <span class="tool-box-desc">Sudoku</span>
-              </a>
-              <a class="tool-box" href="黄道吉日.html" aria-label="进入黄道吉日工具">
-                <span class="tool-box-name">黄道吉日</span>
-                <span class="tool-box-desc">Almanac</span>
-              </a>
-
-              <!-- 古籍星图：一整行，金色描边 -->
-              <a class="tool-box tool-box--chart" href="古星图.html" aria-label="打开古籍星图 · 三垣二十八宿">
-                <span class="tool-box-name">古籍星图 · 三垣二十八宿</span>
-                <span class="tool-box-desc">Star Chart · 28 Lunar Mansions</span>
-              </a>
-            </div>
-          </div>
-        </section>
+        
 
         <!-- ---------- 第三屏：玄寂墨羽（可点击跳转） ---------- -->
         <footer class="brand-footer">
@@ -576,10 +505,10 @@
                 </span>
               </li>
               <li class="archive-item">
-                <span class="archive-date">2025</span>
+                <span class="archive-date">2026</span>
                 <span class="archive-body">
-                  <b>小工具集</b>
-                  <i>比分计数 · 八字排盘 · 数独推理 · 黄道吉日</i>
+                  <b>天文学 · 群星上线</b>
+                  <i>轨道关系网与太阳系、星系、星团展示</i>
                 </span>
               </li>
               <li class="archive-item">
@@ -616,13 +545,13 @@
               <b>星图星宿</b><i>三垣二十八宿</i>
               <span>古籍摹本 · 传说典故 · 现代天文对照</span>
             </a>
-            <a class="cat-card" href="八字排盘.html">
-              <b>术数工具</b><i>八字 · 黄道吉日</i>
-              <span>排盘与择日，记录会同步到个人中心</span>
+            <a class="cat-card" href="天文学.html">
+              <b>天文学</b><i>Astronomy</i>
+              <span>历史 · 人物 · 职业 · 研究院 · 知识与观测</span>
             </a>
-            <a class="cat-card" href="数独推理.html">
-              <b>思维游戏</b><i>数独 · 比分</i>
-              <span>轻量小工具，随时开局</span>
+            <a class="cat-card" href="群星.html">
+              <b>群星</b><i>Celestial Bodies</i>
+              <span>太阳系 · 银河系 · 仙女星系 · 星团</span>
             </a>
           </div>
         </div>
@@ -712,68 +641,7 @@
     </div>
   </main>
 
-  <!-- ==================================================================
-       古籍星图面板
-       点导航栏左上角那颗灰色圆点展开：
-       左侧星官目录 / 中间摹古抄本星图 / 右侧详解 / 下部四页内容。
-       星图本体由 js/skychart.js 读取 assets/chart-ink-inline.svg 内联注入。
-       ================================================================== -->
-  <div class="chart-mask" id="chartMask" aria-hidden="true" role="dialog" aria-modal="true" aria-label="古籍星图">
-    <div class="chart-shell">
-
-      <!-- ---- 题头 ---- -->
-      <header class="chart-top">
-        <div class="chart-top-title">
-          <b>星空全图</b>
-          <span>三垣二十八宿 · 摹古籍抄本 · 玄寂墨羽藏</span>
-        </div>
-
-        <label class="chart-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M16.5 16.5 21 21" />
-          </svg>
-          <input id="chartSearch" type="search" placeholder="检索星官：角宿 / 参宿 / 大火 / Antares" aria-label="检索星官"
-            autocomplete="off" spellcheck="false" />
-        </label>
-
-        <button class="chart-close" id="chartClose" type="button" aria-label="关闭星图">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </header>
-
-      <!-- ---- 主体 ---- -->
-      <div class="chart-body">
-        <!-- 左：星官目录（由 js/skychart.js 渲染） -->
-        <aside class="chart-side">
-          <p class="chart-side-note">
-            此图摹自古籍抄本，以 <b>三垣二十八宿</b> 为纲。<br>
-            点图中任一星官、或点此处目录，右侧即现其
-            <b>古籍原文、传说典故</b> 与 <b>现代天文对照</b>。
-          </p>
-          <div id="chartList"></div>
-        </aside>
-
-        <!-- 中：星图 -->
-        <section class="chart-stage-wrap">
-          <div class="chart-stage" id="chartStage" data-src="assets/chart-ink-inline.svg"></div>
-          <p class="chart-tip">点击图中的星官名或星点，可展开详解 · 按 Esc 关闭</p>
-        </section>
-
-        <!-- 右：详解 -->
-        <aside class="chart-detail" id="chartDetail" aria-live="polite"></aside>
-      </div>
-
-      <!-- ---- 下部内容页 ---- -->
-      <div class="chart-foot">
-        <div class="chart-tabs" id="chartTabs" role="tablist"></div>
-        <div class="chart-tabpane" id="chartTabPane" role="tabpanel"></div>
-      </div>
-
-    </div>
-  </div>
+  
 
   <!-- ==================================================================
        账号 / 设置面板
@@ -977,33 +845,8 @@
 
             <!-- ---------- 外观 ---------- -->
             <div class="setting-pane" id="pane-appearance">
-                <!-- 背景方案（站主要求：现在这套设为方案二，新做的极简版为方案一） -->
-                <div class="setting-row" id="bgStyleRow">
-                  <div class="setting-info">
-                    <span class="setting-name">星空背景</span>
-                    <span class="setting-desc">方案一：极简安静 · 方案二：三层星野</span>
-                  </div>
-                  <div class="setting-ctl">
-                    <div class="seg" id="bgStyleSeg">
-                      <button type="button" class="seg-btn" data-bg="one">方案一</button>
-                      <button type="button" class="seg-btn" data-bg="two">方案二</button>
-                      <button type="button" class="seg-btn" data-bg="three">方案三</button>
-                      <button type="button" class="seg-btn" data-bg="orig">原版</button>
-                    </div>
-                  </div>
-                </div>
+                <!-- 背景方案（站主要求：现在这套设为方案二，新做的极简版为方案一） --></div>
               <div class="setting-group-title">Theme</div>
-
-              <div class="setting-row">
-                <div class="setting-info">
-                  <span class="setting-name">日夜模式</span>
-                  <span class="setting-desc">白天是淡青晨曦，黑夜是深空夜色</span>
-                </div>
-                <div class="seg" id="segScheme">
-                  <button type="button" data-v="dark">黑夜</button>
-                  <button type="button" data-v="light">白天</button>
-                </div>
-              </div>
 
               <div class="setting-row">
                 <div class="setting-info">
@@ -1102,8 +945,8 @@
                   <span class="setting-name">古籍星图</span>
                   <span class="setting-desc">三垣二十八宿 · 古籍原文与传说典故</span>
                 </div>
-                <button class="auth-submit ghost" id="openChartFromPanel" type="button"
-                  style="margin:6px 0 0;">打开星空全图</button>
+                <a class="auth-submit ghost" href="古星图.html"
+                  style="margin:6px 0 0;display:block;text-align:center;">打开星空全图</a>
               </div>
             </div>
 
@@ -1146,13 +989,7 @@
               <button class="auth-submit ghost" id="updatePasswordBtnInline" type="button"
                 style="margin-top:4px;">更新密码</button>
 
-              <a class="setting-row setting-link" id="baziLink" href="八字排盘.html">
-                <div class="setting-info">
-                  <span class="setting-name">生辰八字日历</span>
-                  <span class="setting-desc">跳转查看已填写的八字信息</span>
-                </div>
-                <span class="setting-go">前往 &gt;</span>
-              </a>
+              
 
               <a class="setting-row setting-link" href="留言历史.html">
                 <div class="setting-info">
@@ -1170,13 +1007,7 @@
                 <span class="setting-go">前往 &gt;</span>
               </a>
 
-              <a class="setting-row setting-link" href="小说阅读.html">
-                <div class="setting-info">
-                  <span class="setting-name">小说阅读</span>
-                  <span class="setting-desc">站长写的故事</span>
-                </div>
-                <span class="setting-go">前往 &gt;</span>
-              </a>
+              
             </div>
 
             <!-- ---------- 安全 ---------- -->
@@ -1210,24 +1041,7 @@
             <div class="setting-pane" id="pane-data">
               <div class="setting-group-title">Data</div>
 
-              <div class="setting-row full">
-                <div class="setting-info">
-                  <span class="setting-name">生辰八字记录</span>
-                  <span class="setting-desc">填写后可一键同步到八字排盘</span>
-                </div>
-                <div style="display:flex;gap:8px;width:100%;">
-                  <input type="date" id="baziDate" aria-label="出生日期" style="flex:1 1 auto;">
-                  <input type="time" id="baziTime" aria-label="出生时间" style="width:104px;">
-                </div>
-                <select id="baziGender" aria-label="性别" style="width:100%;">
-                  <option value="male">男</option>
-                  <option value="female">女</option>
-                </select>
-                <button class="auth-submit ghost" id="saveBaziBtn" type="button"
-                  style="width:100%;margin-top:2px;">保存八字记录</button>
-              </div>
-
-              <!-- 站主要求：回信从设置里挪到任务栏的信封按钮上了，
+                            <!-- 站主要求：回信从设置里挪到任务栏的信封按钮上了，
                    这里只保留一个跳转入口，不再重复渲染留言内容。 -->
               <a class="setting-row setting-link" href="留言历史.html">
                 <div class="setting-info">
@@ -1509,9 +1323,11 @@
       function setLS(v) { try { localStorage.setItem(STORAGE_KEY, v); } catch (e) { } }
       function removeLS() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) { } }
       function getDefault() { return 'dark'; }
+      /* 2026-12-15：全站仅黑夜模式，不再读本机偏好 */
+      function forceDark() { root.setAttribute(ATTR, 'dark'); return 'dark'; }
 
       function apply(schema) {
-        var current = schema || getLS() || getDefault();
+        var current = 'dark'; /* 仅黑夜模式 */
         if (current !== 'dark' && current !== 'light') current = getDefault();
         root.setAttribute(ATTR, current);
         if (current === getDefault()) removeLS();
@@ -2208,7 +2024,13 @@ var supabase = null;
           if (!uid) return;
           var row = { id: uid, updated_at: new Date().toISOString() };
           for (var k in fields) if (fields[k] !== undefined) row[k] = fields[k];
-          await supabase.from('profiles').upsert(row, { onConflict: 'id' });
+          var r = await supabase.from('profiles').upsert(row, { onConflict: 'id' });
+          /* 如果 signature/avatar 列还没建（PGRST204 未知列），
+             降级为只写 id + username —— 至少名字能进表，不再整条失败。 */
+          if (r && r.error) {
+            var basic = { id: uid, username: fields.username || '' };
+            if (basic.username) await supabase.from('profiles').upsert(basic, { onConflict: 'id' });
+          }
         } catch (e) {
           if (window.console) console.info('[星空] profiles 未写入（表或策略未就绪）', e && e.message);
         }
@@ -2218,15 +2040,20 @@ var supabase = null;
         if (!user || !user.id) return;
         try {
           var md = user.user_metadata || {};
-          await supabase.from('profiles').upsert(
-            {
-              id: user.id,
-              username: name || md.username || md.name || '',
-              signature: md.signature || '',
-              avatar: md.avatar || ''
-            },
-            { onConflict: 'id' }
-          );
+          var full = {
+            id: user.id,
+            username: name || md.username || md.name || '',
+            signature: md.signature || '',
+            avatar: md.avatar || ''
+          };
+          var rr = await supabase.from('profiles').upsert(full, { onConflict: 'id' });
+          if (rr && rr.error) {
+            /* 列还没建好时，退一步只写用户名 */
+            await supabase.from('profiles').upsert(
+              { id: user.id, username: full.username },
+              { onConflict: 'id' }
+            );
+          }
         } catch (e) {
           if (window.console) console.info('[星空] profiles 未写入（表或策略未就绪）', e && e.message);
         }
@@ -2839,35 +2666,6 @@ var supabase = null;
         if (moreLink) moreLink.style.display = 'block';
       }
 
-      /* ======================= 八字记录 ======================= */
-      document.getElementById('saveBaziBtn').addEventListener('click', async function () {
-        var date = document.getElementById('baziDate').value;
-        var time = document.getElementById('baziTime').value;
-        var gender = document.getElementById('baziGender').value;
-
-        if (!date) { alert('请选择出生日期'); return; }
-
-        var baziData = { date: date, time: time || '12:00', gender: gender };
-        var r = await supabase.auth.updateUser({ data: { bazi: baziData } });
-        if (r.error) { alert('保存八字失败：' + r.error.message); return; }
-        alert('八字记录已保存！现在可以点击下方按钮跳转查看了。');
-      });
-
-      document.getElementById('baziLink').addEventListener('click', function (e) {
-        e.preventDefault();
-        var date = document.getElementById('baziDate').value;
-        var time = document.getElementById('baziTime').value;
-        var gender = document.getElementById('baziGender').value;
-
-        var url = '八字排盘.html';
-        if (date) {
-          url += '?birth=' + encodeURIComponent(date) +
-            '&time=' + encodeURIComponent(time || '12:00') +
-            '&gender=' + encodeURIComponent(gender);
-        }
-        window.location.href = url;
-      });
-
       /* ======================= 留言板发送 ======================= */
       document.getElementById('sendMsgBtn').addEventListener('click', async function () {
         var content = document.getElementById('msgContent').value.trim();
@@ -2974,27 +2772,23 @@ var supabase = null;
       })();
 
       /* ======================= 标签云 ======================= */
+      /* 2026-12-15 重整：标签栏只保留 3 个，天文学居中、群星第二层、古星图外圈 */
       var TAGS = [
-        { text: '星空', url: '#' },
-        { text: '制作网站', url: '#' },
-        { text: '小说', url: '@novel' },
-        { text: '抚顺', url: '#' },
-        { text: '天文', url: 'news.html' },
-        { text: '生活', url: '#' },
-        { text: '星图', url: '古星图.html' },
-        { text: '工具', url: '#' }
+        { text: '天文学', url: '天文学.html' },
+        { text: '群星', url: '群星.html' },
+        { text: '古星图', url: '古星图.html' }
       ];
 
-      (function renderTags() {
+            (function renderTags() {
         var container = document.getElementById('tagCloud');
         if (!container) return;
 
         var sizeClasses = ['tag-btn--xl', 'tag-btn--lg', 'tag-btn--md', 'tag-btn--sm'];
         var layers = [
-          { start: 0, end: 1, size: 0, radius: 0, startAngle: 0, color: '#00AEEC' },
-          { start: 1, end: 6, size: 2, radius: 30, startAngle: -90, color: '#7CC8EC' },
-          { start: 6, end: 8, size: 3, radius: 46, startAngle: 90, color: '#FFB8D8' }
-        ];
+        { start: 0, end: 1, size: 0, radius: 0, startAngle: 0, color: '#00AEEC' },
+        { start: 1, end: 2, size: 2, radius: 30, startAngle: -90, color: '#7CC8EC' },
+        { start: 2, end: 3, size: 3, radius: 46, startAngle: 90, color: '#FFB8D8' }
+      ];
 
         var html = '';
         layers.forEach(function (layer) {
@@ -3010,11 +2804,7 @@ var supabase = null;
             }
 
             var href = tag.url || '#';
-            var specialAttr = '';
-            if (href === '@novel') {
-              href = '小说阅读.html';
-              specialAttr = ' data-special="novel"';
-            }
+          var specialAttr = '';
 
             html += '<a class="tag-btn ' + sizeClasses[layer.size] + '"' +
               ' href="' + href + '"' + specialAttr +
@@ -3024,20 +2814,6 @@ var supabase = null;
         });
 
         container.innerHTML = html;
-
-        /* 「小说」按身份分流：站长进编辑，访客进阅读 */
-        container.addEventListener('click', async function (e) {
-          var a = e.target.closest('.tag-btn[data-special="novel"]');
-          if (!a) return;
-          e.preventDefault();
-
-          var isAdmin = false;
-          try {
-            if (typeof window.__checkIsAdmin === 'function') isAdmin = await window.__checkIsAdmin();
-          } catch (err) { isAdmin = false; }
-
-          window.location.href = isAdmin ? '小说编辑.html' : '小说阅读.html';
-        });
       })();
 
     })();
@@ -3760,6 +3536,52 @@ var supabase = null;
       clone.removeAttribute('id');
       track.appendChild(clone);
       track.setAttribute('data-cloned', '1');
+    })();
+</script>
+<script>
+    /* ========== 开机启动页（首次会话） ========== */
+    (function () {
+      var KEY = 'sky_boot_seen';
+      var boot = document.getElementById('skyBoot');
+      if (!boot) return;
+
+      var QUOTES = [
+        ['我们头顶的星空，和心中的道德律。', '康德'],
+        ['路漫漫其修远兮，吾将上下而求索。', '屈原 ·《离骚》'],
+        ['天问：遂古之初，谁传道之？', '屈原 ·《天问》'],
+        ['寄蜉蝣于天地，渺沧海之一粟。', '苏轼 ·《赤壁赋》'],
+        ['宇宙不仅比我们想象的更奇特，而且比我们能够想象的更奇特。', '霍尔丹'],
+        ['我们都是星尘。', '卡尔·萨根'],
+        ['星星之所以美丽，是因为在看不见的地方，有一朵花。', '圣埃克苏佩里'],
+        ['仰望星空的人，总以为星星就是宝石。', '海涅'],
+        ['天高地迥，觉宇宙之无穷。', '王勃 ·《滕王阁序》'],
+        ['在这浩瀚之中，我们不过是一粒尘埃——但这粒尘埃会思考。', '帕斯卡']
+      ];
+
+      var seen = false;
+      try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) { }
+
+      if (seen) { boot.remove(); return; }
+
+      var q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+      document.getElementById('bootQuote').textContent = q[0];
+      document.getElementById('bootAuthor').textContent = '—— ' + q[1];
+
+      boot.classList.add('is-on');
+      document.documentElement.style.overflow = 'hidden';
+
+      var closed = false;
+      function close() {
+        if (closed) return;
+        closed = true;
+        boot.classList.add('is-out');
+        document.documentElement.style.overflow = '';
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) { }
+        setTimeout(function () { if (boot.parentNode) boot.remove(); }, 700);
+      }
+
+      document.getElementById('bootSkip').addEventListener('click', close);
+      setTimeout(close, 3200);
     })();
 </script>
 </body>
