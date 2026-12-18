@@ -268,6 +268,10 @@ window.SkyChart = (function () {
     el.stage.querySelectorAll('.ast-name').forEach(function (t) {
       t.classList.toggle('is-lit', !!(on && t.getAttribute('data-mz') === key));
     });
+    /* 同步给三维天球：让它也高亮同一个星官 */
+    if (window.Sky3D && window.Sky3D.setActive) {
+      window.Sky3D.setActive(on ? key : null);
+    }
   }
 
   /**

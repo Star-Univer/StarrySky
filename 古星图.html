@@ -1796,6 +1796,48 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
     .paper-body { grid-template-columns: minmax(0, 1fr); }
     .paper-foot { max-height: 32vh; }
   }
+
+  /* ================= 三维天球（2026-12-18） ================= */
+  .sky3d-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    display: none;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 45%, rgba(40, 70, 140, .28), transparent 70%),
+      radial-gradient(ellipse 120% 90% at 50% 110%, rgba(60, 30, 90, .25), transparent 70%),
+      linear-gradient(180deg, #050a16, #071021 55%, #050a14);
+    overflow: hidden;
+  }
+  .paper-stage-wrap.is-3d .sky3d-wrap { display: block; }
+  .paper-stage-wrap.is-3d .paper-stage,
+  .paper-stage-wrap.is-3d .stage-hint { display: none; }
+  .sky3d-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+    outline: none;
+  }
+  .sky3d-wrap canvas.is-dragging { cursor: grabbing; }
+  .sky3d-wrap canvas:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+  .sky3d-hint,
+  .sky3d-tag {
+    position: absolute;
+    margin: 0;
+    pointer-events: none;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    color: rgba(180, 200, 235, .55);
+  }
+  .sky3d-hint { left: 16px; bottom: 12px; }
+  .sky3d-tag { right: 16px; top: 12px; }
+  @media (max-width: 760px) {
+    .sky3d-tag { display: none; }
+    .sky3d-hint { left: 10px; bottom: 8px; font-size: .6rem; }
+  }
 </style>
 </head>
 
@@ -1818,6 +1860,7 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
         <input id="chartSearch" type="search" placeholder="检索星官：角宿 / 参宿 / 大火 / Antares"
           aria-label="检索星官" autocomplete="off" spellcheck="false" />
       </label>
+      <button class="paper-btn" id="view3dBtn" type="button" aria-pressed="false" title="切换到三维天球（球心为观察点）">立体天球</button>
       <button class="paper-btn" id="zoomOut" type="button" aria-label="缩小星图" title="缩小星图">－</button>
       <button class="paper-btn" id="zoomIn" type="button" aria-label="放大星图" title="放大星图">＋</button>
       <button class="paper-btn" id="btnRandom" type="button">随意一宿</button>
@@ -1842,6 +1885,11 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
       <div class="paper-stage" id="chartStage" data-src="assets/chart-ink-inline.svg" role="region"
         aria-label="可拖动的古籍星图"></div>
       <p class="stage-hint">按住拖动可平移星图 · 点击星官名或星点展开详解</p>
+      <div class="sky3d-wrap" id="sky3dWrap" aria-label="三维天球：球心为观察点">
+        <canvas id="sky3dCanvas" tabindex="0" aria-label="三维天球，拖动旋转，滚轮缩放，点击星官展开详解"></canvas>
+        <p class="sky3d-hint">拖动旋转 · 滚轮 / 双指缩放 · 点星官展开详解</p>
+        <p class="sky3d-tag">三维天球 · 球心为观察点</p>
+      </div>
       <button class="d-close" id="detailClose" type="button" aria-label="关闭详解">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" />
@@ -1872,7 +1920,9 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
        注意：注释里不要出现尖括号加 script 的字样，否则会被当成真的脚本标签。 -->
   <script src="assets/chart-ink-inline.js"></script>
 
+  <script src="assets/sky3d.js"></script>
   <script src="js/skychart.js"></script>
+  <script src="js/sky3d.js"></script>
 
   <script>
     /* 独立页收尾兜底：正常情况下 skychart.js 在 init 里已经把星图内联好了，
@@ -1915,8 +1965,14 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
         if (svg) { svg.style.width = pct + '%'; svg.style.minWidth = '0'; }
       }
       var zi = document.getElementById('zoomIn'), zo = document.getElementById('zoomOut');
-      if (zi) zi.addEventListener('click', function () { pct = Math.min(300, pct + 25); apply(); });
-      if (zo) zo.addEventListener('click', function () { pct = Math.max(60, pct - 25); apply(); });
+      if (zi) zi.addEventListener('click', function () {
+        if (window.Sky3D && Sky3D.isOn()) { Sky3D.zoom(1); return; }
+        pct = Math.min(300, pct + 25); apply();
+      });
+      if (zo) zo.addEventListener('click', function () {
+        if (window.Sky3D && Sky3D.isOn()) { Sky3D.zoom(-1); return; }
+        pct = Math.max(60, pct - 25); apply();
+      });
     })();
   </script>
 </body>
