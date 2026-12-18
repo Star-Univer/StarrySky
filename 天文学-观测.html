@@ -7,6 +7,25 @@
 <meta name="description" content="天文观测：器材、目标与环境。">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="stylesheet" href="css/star.css?v=20261215">
+<style>
+  /* ===== 星空实验室（从参考站汲取，融入观测页） ===== */
+  .lab-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 16px; margin-top: 12px; }
+  .lab-sky-box { position: relative; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; background: #050b1c; min-height: 240px; }
+  .lab-sky-box canvas { display: block; width: 100%; height: 260px; cursor: pointer; }
+  .lab-clock { position: absolute; right: 12px; top: 10px; font-size: .62rem; letter-spacing: .12em; color: var(--ink-dim); background: rgba(4, 8, 18, .5); padding: 2px 8px; border-radius: 999px; }
+  .lab-tip { position: absolute; z-index: 3; padding: 4px 8px; border-radius: 8px; background: rgba(8, 14, 28, .92); border: 1px solid var(--line); font-size: .64rem; color: var(--ink); pointer-events: none; white-space: nowrap; }
+  .lab-controls { display: flex; flex-direction: column; gap: 10px; font-size: .74rem; color: var(--ink-dim); }
+  .lab-controls label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lab-controls output { color: var(--blue-soft); }
+  .lab-controls input[type=range] { width: 100%; accent-color: var(--blue-soft); }
+  .lab-check { justify-content: flex-start !important; gap: 8px; }
+  .lab-check input { accent-color: var(--blue-soft); }
+  .lab-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .lab-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 22, 38, .5); color: var(--ink-dim); font: inherit; font-size: .72rem; cursor: pointer; }
+  .lab-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+  .lab-btn.primary { border-color: transparent; background: linear-gradient(135deg, var(--blue-soft), var(--pink)); color: #04121c; font-weight: 800; }
+  @media (max-width: 720px) { .lab-wrap { grid-template-columns: 1fr; } .lab-sky-box canvas { height: 220px; } }
+</style>
 </head>
 <body>
 
@@ -376,6 +395,32 @@
     </ul>
   </section>
 
+  <section class="card" id="skyLab">
+    <h2>星空实验室</h2>
+    <p>调整星空亮度、星点密度和观测时间，模拟一片属于你的夜空；点击星点可看示意信息。纯示意模拟，不是实时星历。</p>
+    <div class="lab-wrap">
+      <div class="lab-sky-box">
+        <canvas id="labSky" aria-label="互动星空模拟"></canvas>
+        <span class="lab-clock" id="labClock">22:00:00</span>
+        <span class="lab-tip" id="labTip" hidden></span>
+      </div>
+      <div class="lab-controls">
+        <label>星空亮度 <output id="labBrightOut">80%</output></label>
+        <input id="labBright" type="range" min="10" max="100" value="80">
+        <label>星点密度 <output id="labDensityOut">65%</output></label>
+        <input id="labDensity" type="range" min="10" max="100" value="65">
+        <label>观测时间 <output id="labTimeOut">22:00</output></label>
+        <input id="labTime" type="range" min="0" max="23" value="22">
+        <label class="lab-check"><input id="labTwinkle" type="checkbox" checked> 星光闪烁</label>
+        <label class="lab-check"><input id="labLines" type="checkbox" checked> 星座连线</label>
+        <div class="lab-btns">
+          <button class="lab-btn primary" id="labNew" type="button">生成新星空 ✧</button>
+          <button class="lab-btn" id="labReset" type="button">恢复默认 ↺</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="card">
     <h2>引用与延伸阅读</h2>
     <ul><li><a href="https://science.nasa.gov/skywatching/" target="_blank" rel="noopener">NASA · Skywatching</a> —— 月度天象与观测指南</li><li><a href="https://stellarium.org/" target="_blank" rel="noopener">Stellarium</a> —— 免费星图软件</li><li><a href="https://darksky.org/" target="_blank" rel="noopener">国际暗空协会</a> —— 光污染与暗空保护区</li></ul>
@@ -384,5 +429,6 @@
 </main>
 
 <footer class="page-foot">星空 · staruniver</footer>
+<script src="js/sky-lab.js"></script>
 </body>
 </html>

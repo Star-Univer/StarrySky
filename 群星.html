@@ -74,6 +74,71 @@
     .facts { grid-template-columns: minmax(0, 1fr); }
     .view-btn { padding: 7px 13px; font-size: .76rem; }
   }
+
+  /* ===== 星体图鉴：从参考站「星体探索」拆出来，融入本页风格 ===== */
+  .catalog { position: relative; z-index: 1; margin-top: 52px; }
+  .catalog-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .catalog-eyebrow { margin: 0 0 8px; font-size: .62rem; letter-spacing: .24em; color: var(--blue-soft); }
+  .catalog-title { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.5rem, 3.4vw, 2rem); letter-spacing: .14em; }
+  .catalog-sub { margin: 8px 0 0; font-size: .8rem; color: var(--ink-dim); }
+  .catalog-all { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-dim); font: inherit; font-size: .74rem; cursor: pointer; }
+  .catalog-all:hover { color: var(--ink); border-color: var(--line-strong); }
+  .catalog-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .catalog-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; max-width: 420px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(8, 14, 26, .65); color: var(--ink-dim); }
+  .catalog-search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; color: var(--ink); font: inherit; font-size: .8rem; }
+  .catalog-search input::placeholder { color: var(--ink-faint); }
+  .catalog-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .catalog-chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 22, 38, .55); color: var(--ink-dim); font: inherit; font-size: .72rem; cursor: pointer; }
+  .catalog-chip:hover { color: var(--ink); border-color: var(--line-strong); }
+  .catalog-chip.is-on { color: #04121c; background: linear-gradient(135deg, var(--blue-soft), var(--pink)); border-color: transparent; font-weight: 800; }
+  .catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .obj-card { position: relative; min-height: 208px; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(145deg, rgba(22, 28, 56, .85), rgba(8, 12, 26, .92)); cursor: pointer; transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+  .obj-card:hover { transform: translateY(-5px); border-color: rgba(124, 200, 236, .5); box-shadow: 0 18px 40px rgba(0, 0, 0, .4); }
+  .obj-art { position: relative; height: 104px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, rgba(88, 74, 176, .25), transparent 65%); }
+  .obj-art::before { content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%; background: var(--glow, rgba(131, 116, 255, .25)); filter: blur(28px); }
+  .obj-orb { width: 62px; height: 62px; border-radius: 50%; position: relative; z-index: 1; background: var(--planet, linear-gradient(135deg, #a7a4ff, #343c83)); box-shadow: inset -13px -9px 20px rgba(0, 0, 0, .5), 0 0 22px var(--glow, rgba(131, 116, 255, .3)); }
+  .obj-orb.ringed::after { content: ""; position: absolute; width: 145%; height: 35%; border: 3px solid rgba(211, 201, 255, .55); border-radius: 50%; left: -22%; top: 32%; transform: rotate(-22deg); }
+  .obj-orb.star::before { content: ""; position: absolute; inset: -18px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .5), transparent 70%); }
+  .obj-orb.galaxy { width: 112px; height: 54px; border-radius: 50%; transform: rotate(-25deg); background: radial-gradient(ellipse, #fff 0%, #c4b6ff 9%, #6f62b5 28%, rgba(74, 86, 164, .4) 50%, transparent 72%); }
+  .obj-orb.nebula { width: 105px; height: 68px; border-radius: 50%; background: radial-gradient(ellipse at 30% 40%, #e5a5ff, transparent 30%), radial-gradient(ellipse at 70% 60%, #5e8ce7, transparent 48%), radial-gradient(ellipse, #433c91, transparent 70%); filter: blur(4px); }
+  .obj-content { padding: 12px 14px 14px; }
+  .obj-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .obj-type { font-size: .56rem; letter-spacing: .16em; color: var(--blue-soft); }
+  .obj-fav { border: 0; background: none; color: var(--ink-faint); font-size: 1rem; line-height: 1; cursor: pointer; padding: 0 2px; }
+  .obj-fav.on { color: var(--pink); }
+  .obj-content h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: .95rem; letter-spacing: .06em; }
+  .obj-content p { margin: 0; font-size: .72rem; line-height: 1.7; color: var(--ink-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .catalog-empty { margin: 20px 0; text-align: center; font-size: .82rem; color: var(--ink-faint); }
+  .catalog-more-wrap { text-align: center; margin-top: 18px; }
+  .catalog-more { padding: 9px 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 22, 38, .5); color: var(--ink-dim); font: inherit; font-size: .78rem; cursor: pointer; }
+  .catalog-more:hover { color: var(--ink); border-color: var(--line-strong); }
+  .catalog-more[hidden] { display: none; }
+  .obj-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; }
+  .obj-modal[hidden] { display: none; }
+  .obj-modal-bg { position: absolute; inset: 0; background: rgba(3, 4, 15, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .obj-modal-card { position: relative; width: min(720px, 100%); max-height: 88vh; overflow: auto; display: grid; grid-template-columns: .8fr 1.2fr; border: 1px solid rgba(140, 180, 240, .3); border-radius: 18px; background: #0a1122; box-shadow: 0 30px 100px rgba(0, 0, 0, .6); }
+  .obj-modal-x { position: absolute; right: 12px; top: 12px; z-index: 3; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: rgba(8, 12, 26, .8); color: var(--ink-dim); font-size: 1.1rem; cursor: pointer; }
+  .obj-modal-art { min-height: 300px; display: grid; place-items: center; font-size: 4rem; color: var(--blue-soft); background: radial-gradient(ellipse, rgba(111, 91, 198, .35), transparent 65%), #070c1a; }
+  .obj-modal-copy { padding: 34px 28px 26px; }
+  .obj-modal-cat { margin: 0; font-size: .6rem; letter-spacing: .2em; color: var(--blue-soft); }
+  .obj-modal-title { margin: 10px 0 4px; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .08em; }
+  .obj-modal-sub { margin: 0 0 14px; font-size: .64rem; letter-spacing: .14em; color: var(--ink-faint); }
+  .obj-modal-desc { margin: 0 0 16px; font-size: .8rem; line-height: 1.95; color: var(--ink-dim); }
+  .obj-modal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .obj-modal-facts div { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: rgba(10, 18, 32, .5); }
+  .obj-modal-facts small { display: block; font-size: .54rem; letter-spacing: .12em; color: var(--ink-faint); margin-bottom: 4px; }
+  .obj-modal-facts strong { font-size: .72rem; font-weight: 600; color: var(--ink); }
+  .obj-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .obj-btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 22, 38, .6); color: var(--ink-dim); font: inherit; font-size: .78rem; cursor: pointer; }
+  .obj-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+  .obj-btn-fav { border-color: transparent; background: linear-gradient(135deg, var(--blue-soft), var(--pink)); color: #04121c; font-weight: 800; }
+  @media (max-width: 960px) { .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .obj-modal-card { grid-template-columns: 1fr; }
+    .obj-modal-art { min-height: 150px; font-size: 3rem; }
+    .obj-modal-facts { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -84,7 +149,6 @@
   <span class="grow"></span>
   <a href="天文学.html">天文学</a>
   <a href="古星图.html">古星图</a>
-  <a href="宇宙探索.html">宇宙探索</a>
 </header>
 
 <main class="space-wrap">
@@ -107,6 +171,39 @@
   </div>
 
   <p class="legend">数据取 NASA 行星事实表量级（示意值）；点击天体 / 列表项查看详情。</p>
+
+  <!-- ===== 星体图鉴：从参考站拆分汲取，融入本页 ===== -->
+  <section class="catalog" id="catalog" aria-label="星体图鉴">
+    <div class="catalog-head">
+      <div>
+        <p class="catalog-eyebrow">STAR CATALOG</p>
+        <h2 class="catalog-title">星体图鉴</h2>
+        <p class="catalog-sub">121 个天体 · 搜一搜，点开看细节，喜欢就收藏</p>
+      </div>
+      <button class="catalog-all" id="catalogAll" type="button">显示全部 ↗</button>
+    </div>
+    <div class="catalog-tools">
+      <label class="catalog-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="catalogSearch" type="search" placeholder="搜索：土星 / 仙女座 / 黑洞…" autocomplete="off" aria-label="搜索天体">
+      </label>
+      <div class="catalog-filters" id="catalogFilters">
+        <button class="catalog-chip is-on" data-cat="all" type="button">全部</button>
+        <button class="catalog-chip" data-cat="planet" type="button">行星</button>
+        <button class="catalog-chip" data-cat="star" type="button">恒星</button>
+        <button class="catalog-chip" data-cat="galaxy" type="button">星系</button>
+        <button class="catalog-chip" data-cat="nebula" type="button">星云</button>
+        <button class="catalog-chip" data-cat="moon" type="button">卫星</button>
+        <button class="catalog-chip" data-cat="constellation" type="button">星座</button>
+        <button class="catalog-chip" data-cat="fav" type="button">收藏</button>
+      </div>
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+    <p class="catalog-empty" id="catalogEmpty" hidden>没有找到匹配的天体，换个关键词试试。</p>
+    <div class="catalog-more-wrap">
+      <button class="catalog-more" id="catalogMore" type="button">加载更多 ＋</button>
+    </div>
+  </section>
 </main>
 
 <footer class="page-foot">星空 · staruniver</footer>
@@ -500,5 +597,27 @@
   renderSolar();
 })();
 </script>
+
+
+<div class="obj-modal" id="objModal" hidden>
+  <div class="obj-modal-bg" data-obj-close></div>
+  <article class="obj-modal-card" role="dialog" aria-modal="true" aria-labelledby="objModalTitle">
+    <button class="obj-modal-x" id="objModalX" type="button" aria-label="关闭">×</button>
+    <div class="obj-modal-art" id="objModalArt">✦</div>
+    <div class="obj-modal-copy">
+      <p class="obj-modal-cat" id="objModalCat"></p>
+      <h3 class="obj-modal-title" id="objModalTitle"></h3>
+      <p class="obj-modal-sub" id="objModalSub"></p>
+      <p class="obj-modal-desc" id="objModalDesc"></p>
+      <div class="obj-modal-facts" id="objModalFacts"></div>
+      <div class="obj-modal-actions">
+        <button class="obj-btn obj-btn-fav" id="objModalFav" type="button">♡ 收藏</button>
+        <button class="obj-btn" type="button" data-obj-close>继续探索</button>
+      </div>
+    </div>
+  </article>
+</div>
+<script src="assets/star-catalog.js"></script>
+<script src="js/star-catalog.js"></script>
 </body>
 </html>

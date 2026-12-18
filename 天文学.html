@@ -157,6 +157,47 @@
   @media (prefers-reduced-motion: reduce) {
     .ball { transition: none; }
   }
+
+  /* ===== 天文课堂 + 每日宇宙（从参考站汲取） ===== */
+  .learn-band { position: relative; z-index: 1; width: min(1120px, 92vw); margin: 10px auto 40px; padding: 26px 22px 22px; border-radius: 22px; border: 1px solid var(--line); background: rgba(8, 14, 26, .55); }
+  .learn-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+  .learn-eyebrow { margin: 0 0 8px; font-size: .62rem; letter-spacing: .24em; color: var(--blue-soft); }
+  .learn-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.4rem, 3.2vw, 2rem); font-weight: 900; letter-spacing: .14em; }
+  .learn-sub { margin: 8px 0 0; font-size: .8rem; color: var(--ink-dim); }
+  .learn-progress { min-width: 180px; font-size: .7rem; color: var(--ink-dim); }
+  .learn-progress b { color: var(--blue-soft); margin-left: 6px; }
+  .learn-track { margin-top: 8px; height: 4px; border-radius: 999px; background: rgba(140, 180, 240, .15); overflow: hidden; }
+  .learn-track i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--blue-soft), var(--pink)); transition: width .4s var(--ease); }
+  .learn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lesson-card { position: relative; padding: 18px 18px 16px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(18, 26, 48, .7), rgba(8, 12, 24, .8)); transition: transform .3s var(--ease), border-color .3s var(--ease); }
+  .lesson-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+  .lesson-card.is-done { border-color: rgba(124, 200, 236, .4); }
+  .lesson-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(124, 200, 236, .12); color: var(--blue-soft); font-size: 1.1rem; margin-bottom: 10px; }
+  .lesson-tag { margin: 0 0 6px; font-size: .54rem; letter-spacing: .18em; color: var(--ink-faint); }
+  .lesson-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; letter-spacing: .06em; }
+  .lesson-desc { margin: 0 0 12px; font-size: .74rem; line-height: 1.75; color: var(--ink-dim); }
+  .lesson-btn { border: 1px solid var(--line); background: transparent; color: var(--blue-soft); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .72rem; cursor: pointer; }
+  .lesson-btn:hover { border-color: var(--blue-soft); color: var(--ink); }
+  .daily-band { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(10, 17, 32, .6); }
+  .daily-tag { flex: 0 0 auto; font-size: .54rem; letter-spacing: .2em; color: var(--blue-soft); }
+  .daily-fact { flex: 1 1 300px; min-width: 0; }
+  .daily-fact h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: .95rem; letter-spacing: .04em; color: var(--ink); }
+  .daily-fact p { margin: 0; font-size: .76rem; line-height: 1.8; color: var(--ink-dim); }
+  .daily-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .daily-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-dim); font: inherit; font-size: .72rem; cursor: pointer; }
+  .daily-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+  .daily-btn.ghost { color: var(--blue-soft); }
+  .read-modal { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 20px; }
+  .read-modal[hidden] { display: none; }
+  .read-modal-bg { position: absolute; inset: 0; background: rgba(3, 4, 15, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .read-card { position: relative; width: min(620px, 100%); max-height: 86vh; overflow: auto; border-radius: 18px; border: 1px solid rgba(140, 180, 240, .3); background: #0a1122; padding: 30px 28px 24px; box-shadow: 0 30px 100px rgba(0, 0, 0, .6); }
+  .read-x { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: rgba(8, 12, 26, .8); color: var(--ink-dim); font-size: 1.1rem; cursor: pointer; }
+  .read-sub { margin: 0 0 8px; font-size: .6rem; letter-spacing: .18em; color: var(--blue-soft); }
+  .read-title { margin: 0 0 14px; font-family: var(--font-display); font-size: 1.4rem; letter-spacing: .08em; }
+  .read-body { margin: 0 0 20px; font-size: .86rem; line-height: 2; color: var(--ink-dim); white-space: pre-wrap; }
+  .read-done { padding: 8px 18px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(135deg, var(--blue-soft), var(--pink)); color: #04121c; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
+  @media (max-width: 760px) { .learn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .learn-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -167,7 +208,6 @@
   <span class="grow"></span>
   <a href="群星.html">群星</a>
   <a href="古星图.html">古星图</a>
-  <a href="宇宙探索.html">宇宙探索</a>
 </header>
 
 <section class="orbit-section">
@@ -193,6 +233,46 @@
     球的<strong>大小</strong>表示内容多少 · 轨道遵循 <b>高轨低速长周期</b>（T ∝ r<sup>1.5</sup>）· 悬停暂停，点击进入
   </p>
 </section>
+
+
+<!-- ===== 天文课堂 + 每日宇宙（从参考站汲取，融入天文学页） ===== -->
+<section class="learn-band" id="learn">
+  <div class="learn-head">
+    <div>
+      <p class="learn-eyebrow">ASTRONOMY FOR EVERYONE</p>
+      <h2 class="learn-title">天文课堂</h2>
+      <p class="learn-sub">六堂入门小课 · 点开就自动记进度</p>
+    </div>
+    <div class="learn-progress">
+      <span>探索进度 <b id="learnPct">0%</b></span>
+      <div class="learn-track"><i id="learnBar"></i></div>
+    </div>
+  </div>
+  <div class="learn-grid" id="lessonGrid"></div>
+
+  <div class="daily-band" id="daily">
+    <span class="daily-tag">ONE MINUTE COSMIC FACT</span>
+    <div class="daily-fact">
+      <h3 id="factTitle"></h3>
+      <p id="factText"></p>
+    </div>
+    <div class="daily-btns">
+      <button class="daily-btn" id="nextFact" type="button">换一条 ↗</button>
+      <button class="daily-btn ghost" id="saveFact" type="button">♡ 收藏</button>
+    </div>
+  </div>
+</section>
+
+<div class="read-modal" id="readModal" hidden>
+  <div class="read-modal-bg" data-read-close></div>
+  <article class="read-card" role="dialog" aria-modal="true" aria-labelledby="readTitle">
+    <button class="read-x" type="button" data-read-close aria-label="关闭">×</button>
+    <p class="read-sub" id="readSub"></p>
+    <h3 class="read-title" id="readTitle"></h3>
+    <p class="read-body" id="readBody"></p>
+    <button class="read-done" type="button" data-read-close>继续探索</button>
+  </article>
+</div>
 
 <footer class="page-foot">星空 · staruniver</footer>
 
@@ -303,5 +383,8 @@
 })();
 </script>
 
+
+<script src="assets/learning-data.js"></script>
+<script src="js/learning.js"></script>
 </body>
 </html>

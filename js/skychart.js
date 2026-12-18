@@ -601,7 +601,8 @@ window.SkyChart = (function () {
       { id: 'fenye', label: '分野之说' },
       { id: 'omen', label: '星占术语' },
       { id: 'event', label: '历代天象' },
-      { id: 'man28', label: '廿八宿总表' }
+      { id: 'man28', label: '廿八宿总表' },
+      { id: 'guide', label: '星座指南' }
     ];
     var bar = el.tabbar;
     bar.innerHTML = '';
@@ -615,6 +616,8 @@ window.SkyChart = (function () {
           x.classList.toggle('is-active', x.getAttribute('data-tab') === activeTab);
         });
         renderTab();
+        var footEl = document.querySelector('.paper-foot');
+        if (footEl) footEl.classList.toggle('is-tall', activeTab === 'guide');
         bringTabIntoView(b);
       });
       bar.appendChild(b);
@@ -698,6 +701,15 @@ window.SkyChart = (function () {
         timeline.appendChild(row);
       });
       p.appendChild(timeline);
+      return;
+    }
+
+    if (activeTab === 'guide') {
+      if (window.SkyGuide && window.SkyGuide.render) {
+        window.SkyGuide.render(p);
+      } else {
+        p.textContent = '星座指南数据未加载。';
+      }
       return;
     }
 

@@ -1839,6 +1839,30 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
     .sky3d-hint { left: 10px; bottom: 8px; font-size: .6rem; }
   }
 </style>
+<style>
+  /* ===== 底部「星座指南」页签（从参考站汲取，融入古星图） ===== */
+  .paper-foot.is-tall { max-height: 54vh; }
+  @media (max-width: 900px) { .paper-foot.is-tall { max-height: 64vh; } }
+  .sg-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 18px; padding: 14px 20px 18px; }
+  .sg-stage { position: relative; border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 45%, rgba(50, 80, 150, .3), transparent 70%), #050a16; overflow: hidden; min-height: 220px; }
+  .sg-stage canvas { display: block; width: 100%; height: 230px; }
+  .sg-cap { position: absolute; left: 12px; bottom: 10px; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
+  .sg-cap small { font-size: .54rem; letter-spacing: .18em; color: var(--seal); }
+  .sg-cap b { font-family: var(--font-display, var(--serif)); font-size: .95rem; letter-spacing: .08em; color: var(--ink-0); }
+  .sg-cap span { font-size: .58rem; letter-spacing: .1em; color: var(--ink-3); }
+  .sg-info { min-width: 0; }
+  .sg-desc { margin: 0 0 10px; font-size: .78rem; line-height: 1.85; color: var(--ink-2); }
+  .sg-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .sg-facts div { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(150, 190, 255, .04); }
+  .sg-facts small { display: block; font-size: .52rem; letter-spacing: .1em; color: var(--ink-3); margin-bottom: 3px; }
+  .sg-facts strong { font-size: .7rem; font-weight: 600; color: var(--ink-1); }
+  .sg-picker { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .sg-picker button { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); font: inherit; font-size: .64rem; cursor: pointer; }
+  .sg-picker button:hover, .sg-picker button.is-on { border-color: var(--seal); color: var(--seal-deep); background: var(--hover); }
+  .sg-random { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); font: inherit; font-size: .66rem; cursor: pointer; }
+  .sg-random:hover { color: var(--ink-0); border-color: var(--line-strong); }
+  @media (max-width: 760px) { .sg-wrap { grid-template-columns: 1fr; } .sg-stage canvas { height: 190px; } }
+</style>
 </head>
 
 <body>
@@ -1864,7 +1888,6 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
       <button class="paper-btn" id="zoomOut" type="button" aria-label="缩小星图" title="缩小星图">－</button>
       <button class="paper-btn" id="zoomIn" type="button" aria-label="放大星图" title="放大星图">＋</button>
       <button class="paper-btn" id="btnRandom" type="button">随意一宿</button>
-      <a class="paper-btn" href="宇宙探索.html">宇宙探索</a>
       <a class="paper-btn" href="index.html">← 返回星空</a>
     </div>
   </header>
@@ -1924,6 +1947,8 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
   <script src="assets/sky3d.js"></script>
   <script src="js/skychart.js"></script>
   <script src="js/sky3d.js"></script>
+  <script src="assets/constellation-guide.js"></script>
+  <script src="js/sky-guide.js"></script>
 
   <script>
     /* 独立页收尾兜底：正常情况下 skychart.js 在 init 里已经把星图内联好了，
