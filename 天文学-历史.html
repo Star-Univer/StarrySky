@@ -69,6 +69,36 @@
   .hist-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   @media (max-width: 720px) { .models-grid { grid-template-columns: 1fr; } .hist-entry { grid-template-columns: 1fr auto; } .hist-entry-date { grid-column: 1 / -1; } .hist-entry-body { grid-column: 1 / 2; } .hist-entry-type, .hist-entry-arrow { display: none; } }
 </style>
+<style>
+  /* ===== 时间轴视图 + 仪器图谱 + 范式转移（2026-12-20） ===== */
+  .hist-timeline { position: relative; margin: 6px 0 10px; }
+  .ht-item { display: grid; grid-template-columns: 96px 18px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 0; cursor: pointer; }
+  .ht-item:hover .ht-card { border-color: var(--line-strong); background: rgba(14, 24, 44, .7); }
+  .ht-year { text-align: right; font-size: .62rem; line-height: 1.5; color: var(--blue-soft); padding-top: 8px; }
+  .ht-dot { position: relative; align-self: stretch; }
+  .ht-dot::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 1px; background: rgba(140, 180, 240, .22); }
+  .ht-dot::after { content: ""; position: absolute; left: 4px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px rgba(255, 184, 216, .6); }
+  .ht-item:first-child .ht-dot::before { top: 14px; }
+  .ht-item:last-child .ht-dot::before { bottom: calc(100% - 14px); }
+  .ht-card { padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(140, 180, 240, .12); background: rgba(10, 18, 32, .45); transition: border-color .25s var(--ease), background .25s var(--ease); }
+  .ht-card h4 { margin: 0 0 2px; font-size: .84rem; color: var(--ink); font-weight: 700; }
+  .ht-meta { margin: 0 0 2px; font-size: .6rem; letter-spacing: .08em; color: var(--ink-faint); }
+  .ht-sum { margin: 0; font-size: .72rem; line-height: 1.7; color: var(--ink-dim); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .instruments-band { position: relative; z-index: 1; margin-top: 26px; padding: 22px 22px 20px; border-radius: var(--r); border: 1px solid var(--line); background: rgba(8, 14, 26, .55); }
+  .instr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .instr-card { display: flex; flex-direction: column; gap: 4px; padding: 13px 14px 12px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(155deg, rgba(18, 26, 48, .6), rgba(8, 12, 24, .78)); text-decoration: none; color: inherit; transition: transform .3s var(--ease), border-color .3s var(--ease); }
+  .instr-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .instr-icon { font-size: 1.25rem; line-height: 1; color: var(--blue-soft); }
+  .instr-card b { font-family: var(--font-display); font-size: .9rem; letter-spacing: .04em; color: var(--ink); }
+  .instr-era { font-size: .56rem; letter-spacing: .14em; color: var(--blue-soft); }
+  .instr-card p { margin: 2px 0 0; font-size: .7rem; line-height: 1.7; color: var(--ink-dim); }
+  .instr-card i { font-style: normal; margin-top: 4px; font-size: .64rem; color: var(--pink); }
+  .paradigm-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 2px 0 14px; padding: 9px 12px; border-radius: 12px; border: 1px dashed rgba(140, 180, 240, .2); background: rgba(10, 18, 32, .35); }
+  .paradigm-strip span { font-size: .66rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-dim); }
+  .paradigm-strip i { font-style: normal; color: var(--ink-faint); font-size: .66rem; }
+  @media (max-width: 900px) { .instr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .instr-grid { grid-template-columns: 1fr; } .ht-item { grid-template-columns: 62px 16px minmax(0, 1fr); } }
+</style>
 </head>
 <body>
 
@@ -94,6 +124,7 @@
         <p class="archive-sub">40 条关键事件 · 按时期 / 类别 / 地区筛选，点开看故事与关联</p>
       </div>
       <div class="archive-head-btns">
+        <button class="archive-btn" id="histViewToggle" type="button">↕ 时间轴视图</button>
         <button class="archive-btn" id="histRandom" type="button">随机一条 ✦</button>
         <button class="archive-btn" id="histReset" type="button">↺ 重置筛选</button>
       </div>
@@ -131,7 +162,31 @@
       <select class="archive-select" id="modelB" aria-label="模型 B"></select>
       <button class="archive-btn" id="modelBtn" type="button">重新对比</button>
     </div>
+    <div class="paradigm-strip" aria-label="范式转移脉络">
+      <span>神话天象</span><i>→</i><span>球面天球</span><i>→</i><span>地心本轮</span><i>→</i><span>日心椭圆</span><i>→</i><span>引力力学</span><i>→</i><span>膨胀宇宙</span><i>→</i><span>多信使天文学</span>
+    </div>
     <div class="models-grid" id="modelsGrid"></div>
+  </section>
+
+  <!-- ===== 观测仪器图谱 ===== -->
+  <section class="instruments-band" id="instruments" aria-label="观测仪器图谱">
+    <div class="archive-head">
+      <div>
+        <p class="archive-eyebrow">INSTRUMENTS THAT CHANGED OUR VIEW</p>
+        <h2 class="archive-title">观测仪器图谱</h2>
+        <p class="archive-sub">从星盘到空间望远镜：8 件改变人类视野的仪器</p>
+      </div>
+    </div>
+    <div class="instr-grid">
+      <a class="instr-card" href="#entry=h05"><span class="instr-icon">⌖</span><b>星盘与天球仪</b><span class="instr-era">古代 — 中世纪</span><p>测量天体高度、计算时间与方位；伊斯兰天文学家改进出精密的星盘。</p><i>看相关史档 →</i></a>
+      <a class="instr-card" href="#entry=h03"><span class="instr-icon">◎</span><b>浑仪与简仪</b><span class="instr-era">中国 · 汉 — 元</span><p>用环圈结构测量赤道与地平坐标；郭守敬的简仪是代表之作。</p><i>看相关史档 →</i></a>
+      <a class="instr-card" href="#entry=h16"><span class="instr-icon">⌕</span><b>折射望远镜</b><span class="instr-era">1609 · 伽利略</span><p>第一次把镜筒指向夜空，发现木星卫星、月面环形山与太阳黑子。</p><i>看相关史档 →</i></a>
+      <a class="instr-card" href="#entry=h20"><span class="instr-icon">◉</span><b>反射望远镜</b><span class="instr-era">17 — 18 世纪</span><p>用镜面代替透镜；赫歇尔用它发现了天王星，也把望远镜越做越大。</p><i>看相关史档 →</i></a>
+      <a class="instr-card" href="#entry=h25"><span class="instr-icon">⋮</span><b>分光镜与摄谱仪</b><span class="instr-era">19 世纪</span><p>把星光分解成谱线，人类从此知道天体的成分与运动。</p><i>看相关史档 →</i></a>
+      <a class="instr-card" href="#entry=h36"><span class="instr-icon">◭</span><b>大型光学望远镜</b><span class="instr-era">20 世纪 —</span><p>大口径集光镜加现代探测器：凯克、VLT、昴星团望远镜等。</p><i>看相关史档 →</i></a>
+      <a class="instr-card" href="#entry=h39"><span class="instr-icon">⌁</span><b>射电望远镜</b><span class="instr-era">20 世纪 —</span><p>从央斯基的意外发现，到今天 FAST、VLA 与事件视界望远镜。</p><i>看相关史档 →</i></a>
+      <a class="instr-card" href="#entry=h40"><span class="instr-icon">✧</span><b>空间望远镜</b><span class="instr-era">1990 年至今</span><p>哈勃、韦布等绕开大气，在红外、紫外与 X 射线波段观测宇宙。</p><i>看相关史档 →</i></a>
+    </div>
   </section>
 
   <!-- ===== 史档详情弹窗 ===== -->

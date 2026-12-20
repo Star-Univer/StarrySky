@@ -73,6 +73,11 @@ window.SkyGuide = (function () {
     if (q('sgDesc')) q('sgDesc').textContent = s.description || '';
     if (q('sgStars')) q('sgStars').textContent = s.stars || '';
     if (q('sgSeasonShort')) q('sgSeasonShort').textContent = s.seasonShort || '';
+    if (q('sgSeasons')) {
+      q('sgSeasons').querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('is-on', String(s.seasonShort || '').indexOf(b.getAttribute('data-season')) >= 0);
+      });
+    }
     if (q('sgPicker')) {
       q('sgPicker').innerHTML = DATA.map(function (x, j) {
         return '<button type="button" data-con="' + j + '"' + (j === cur ? ' class="is-on"' : '') + '>' + esc(x.name) + '</button>';
@@ -92,6 +97,9 @@ window.SkyGuide = (function () {
       '<p class="sg-desc" id="sgDesc"></p>' +
       '<div class="sg-facts"><div><small>代表恒星</small><strong id="sgStars"></strong></div>' +
       '<div><small>最佳观测季节</small><strong id="sgSeasonShort"></strong></div></div>' +
+      '<div class="sg-seasons" id="sgSeasons">' +
+      ['春', '夏', '秋', '冬'].map(function (x) { return '<button type="button" data-season="' + x + '">' + x + '季</button>'; }).join('') +
+      '</div>' +
       '<div class="sg-picker" id="sgPicker"></div>' +
       '<button class="sg-random" id="sgRandom" type="button">随机认识一个星座 ✧</button>' +
       '</div></div>';
@@ -102,6 +110,15 @@ window.SkyGuide = (function () {
       if (!b) return;
       cur = parseInt(b.getAttribute('data-con'), 10) || 0;
       fill(pane);
+    });
+    var seasons = pane.querySelector('#sgSeasons');
+    if (seasons) seasons.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-season]');
+      if (!b || !DATA.length) return;
+      var ch = b.getAttribute('data-season');
+      for (var k = 0; k < DATA.length; k++) {
+        if (String(DATA[k].seasonShort || '').indexOf(ch) >= 0) { cur = k; fill(pane); break; }
+      }
     });
     var rnd = pane.querySelector('#sgRandom');
     rnd.addEventListener('click', function () {

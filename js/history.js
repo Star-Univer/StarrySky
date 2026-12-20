@@ -46,6 +46,16 @@
   var S = { era: 'all', cat: 'all', place: 'all', q: '', people: false, inst: false, disc: false, favOnly: false,
             fav: new Set(loadFav()), current: null };
 
+  /* 时间轴用的年份（公元前为负），与史档 id 对应 */
+  var YEAR = {
+    h01: -700, h02: -2000, h03: -1300, h04: -3000, h05: -150, h06: -250, h07: 150, h08: -240,
+    h09: 900, h10: 964, h11: 1020, h12: 1437, h13: 1543, h14: 1570, h15: 1609, h16: 1609,
+    h17: 1687, h18: 1676, h19: 1705, h20: 1781, h21: 1781, h22: 1814, h23: 1838, h24: 1846,
+    h25: 1859, h26: 1929, h27: 1927, h28: 1910, h29: 1963, h30: 1967, h31: 1965, h32: 1974,
+    h33: 1957, h34: 1969, h35: 1977, h36: 1990, h37: 2015, h38: 2019, h39: 2016, h40: 2022
+  };
+  S.timeline = false;
+
   var CATS = [];
   var PLACES = [];
   ENTRIES.forEach(function (e) {
@@ -98,6 +108,24 @@
       return;
     }
     if (elEmpty) elEmpty.hidden = true;
+
+    if (S.timeline) {
+      var sorted = list.slice().sort(function (a, b) {
+        return ((YEAR[a.id] || 0) - (YEAR[b.id] || 0));
+      });
+      var wrap = document.createElement('div');
+      wrap.className = 'hist-timeline';
+      wrap.innerHTML = sorted.map(function (e) {
+        return '<article class="ht-item" data-entry="' + esc(e.id) + '" tabindex="0" role="button">' +
+          '<div class="ht-year">' + esc(e.date) + '</div>' +
+          '<div class="ht-dot" aria-hidden="true"></div>' +
+          '<div class="ht-card"><h4>' + esc(e.title) + '</h4>' +
+          '<p class="ht-meta">' + esc(e.era) + ' · ' + esc(e.category) + ' · ' + esc(e.place) + '</p>' +
+          '<p class="ht-sum">' + esc(e.summary) + '</p></div></article>';
+      }).join('');
+      timelineEl.appendChild(wrap);
+      return;
+    }
 
     var groups = {};
     list.forEach(function (e) {
@@ -279,6 +307,16 @@
     if (!m) return;
     var id = decodeURIComponent(m[1]);
     if (ENTRIES.some(function (e) { return e.id === id; })) openEntry(id);
+  }
+
+  var toggleBtn = document.getElementById('histViewToggle');
+  if (toggleBtn) {
+    function syncToggle() {
+      toggleBtn.textContent = S.timeline ? '☰ 分组视图' : '↕ 时间轴视图';
+      toggleBtn.setAttribute('aria-pressed', S.timeline ? 'true' : 'false');
+    }
+    toggleBtn.addEventListener('click', function () { S.timeline = !S.timeline; syncToggle(); render(); });
+    syncToggle();
   }
 
   render();

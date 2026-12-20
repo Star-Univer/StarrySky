@@ -32,6 +32,32 @@
   .first-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: .96rem; letter-spacing: .05em; color: var(--ink); }
   .first-card p { margin: 0; font-size: .74rem; line-height: 1.8; color: var(--ink-dim); }
   @media (max-width: 720px) { .first-grid { grid-template-columns: 1fr; } }
+
+  /* ===== 波特尔等级模拟 + 四季星座查找（2026-12-20） ===== */
+  .bortle-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 16px; margin-top: 12px; }
+  .bortle-stage { position: relative; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; background: #050b1c; min-height: 220px; }
+  .bortle-stage canvas { display: block; width: 100%; height: 250px; }
+  .bortle-badge { position: absolute; left: 12px; top: 10px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(140, 180, 240, .25); background: rgba(4, 8, 18, .55); font-size: .68rem; color: var(--ink); letter-spacing: .04em; }
+  .bortle-ctrl { display: flex; flex-direction: column; gap: 8px; font-size: .78rem; color: var(--ink-dim); }
+  .bortle-ctrl label { display: flex; justify-content: space-between; }
+  .bortle-ctrl input[type=range] { width: 100%; accent-color: var(--blue-soft); }
+  .bortle-row { display: flex; flex-direction: column; gap: 2px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(10, 18, 32, .45); }
+  .bortle-row small { font-size: .56rem; letter-spacing: .12em; color: var(--ink-faint); }
+  .bortle-row strong { font-size: .82rem; color: var(--ink); }
+  .bortle-row p { margin: 0; font-size: .72rem; line-height: 1.7; }
+  .bortle-desc { margin: 2px 0 0; font-size: .76rem; line-height: 1.8; color: var(--ink-dim); }
+  .season-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .season-btn { padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 22, 38, .5); color: var(--ink-dim); font: inherit; font-size: .76rem; cursor: pointer; }
+  .season-btn:hover, .season-btn.is-on { border-color: var(--blue-soft); color: var(--ink); background: rgba(124, 200, 236, .12); }
+  .season-show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 12px; align-items: center; }
+  .season-svg { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: rgba(6, 12, 26, .45); }
+  .season-info h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.05rem; letter-spacing: .06em; color: var(--ink); }
+  .season-info h3 span { font-family: var(--font-body); font-size: .6rem; letter-spacing: .14em; color: var(--ink-faint); }
+  .season-kicker { margin: 0 0 2px; font-size: .58rem; letter-spacing: .14em; color: var(--blue-soft); }
+  .season-info p { margin: 5px 0; font-size: .76rem; line-height: 1.8; color: var(--ink-dim); }
+  .season-tip { color: var(--blue-soft) !important; }
+  .season-meta { font-size: .66rem !important; color: var(--ink-faint) !important; }
+  @media (max-width: 720px) { .bortle-grid { grid-template-columns: 1fr; } .season-show { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -437,6 +463,32 @@
     </div>
   </section>
 
+  <section class="card" id="bortleSim">
+    <h2>光污染与波特尔（Bortle）等级模拟</h2>
+    <p>拖动滑块，看看不同暗空等级下，人眼能看到的星空有多大差别。波特尔等级从 1（极佳暗空）到 9（市中心天空）。</p>
+    <div class="bortle-grid">
+      <div class="bortle-stage">
+        <canvas id="bortleCanvas" aria-label="不同暗空等级的夜空示意"></canvas>
+        <span class="bortle-badge" id="bortleBadge">5 级 · 郊区天空</span>
+      </div>
+      <div class="bortle-ctrl">
+        <label for="bortleRange">暗空等级：<span id="bortleVal">5</span> 级</label>
+        <input id="bortleRange" type="range" min="1" max="9" step="1" value="5">
+        <div class="bortle-row"><small>肉眼极限星等</small><strong id="bortleMag">约 5.9 等</strong></div>
+        <div class="bortle-row"><small>银河可见度</small><p id="bortleMW"></p></div>
+        <p class="bortle-desc" id="bortleDesc"></p>
+        <p class="muted">等级越高，天空越亮、可见的星越少。想要看银河，至少要找到 1–4 级的暗空。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="seasonFinder">
+    <h2>四季星座查找器</h2>
+    <p>先认季节，再认星座。每个季节挑一个最容易认的星座，点按钮看看它的样子。</p>
+    <div class="season-btns" id="seasonBtns" role="tablist" aria-label="选择季节"></div>
+    <div class="season-show" id="seasonShow"></div>
+  </section>
+
   <section class="card">
     <h2>引用与延伸阅读</h2>
     <ul><li><a href="https://science.nasa.gov/skywatching/" target="_blank" rel="noopener">NASA · Skywatching</a> —— 月度天象与观测指南</li><li><a href="https://stellarium.org/" target="_blank" rel="noopener">Stellarium</a> —— 免费星图软件</li><li><a href="https://darksky.org/" target="_blank" rel="noopener">国际暗空协会</a> —— 光污染与暗空保护区</li></ul>
@@ -446,5 +498,7 @@
 
 <footer class="page-foot">星空 · staruniver</footer>
 <script src="js/sky-lab.js"></script>
+<script src="assets/constellation-guide.js"></script>
+<script src="js/stargazing.js"></script>
 </body>
 </html>
