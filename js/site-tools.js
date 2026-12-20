@@ -241,7 +241,13 @@
       tools.append(resume);
     }
   }
+  /* 2026-12-20 晚：按站主要求恢复「标签」页的原用途 ——
+     首页 #tagCloud 原本是三个入口的环形标签（天文学 / 群星 / 古星图），不是主题词表；
+     所以这里不再接管 #tagCloud、不再把 3 个标签换成 30 个主题。
+     主题探索页（探索.html）与相关文件全部保留，从各页导航的「主题」进入；
+     下方的 homeTopics 仅留作存档，不再被调用。 */
   function homeTopics() {
+    return;
     const cloud = document.getElementById('tagCloud');
     if (!cloud) return;
     cloud.className = 'site-topics';
@@ -293,6 +299,6 @@
     head.append(fit);
     ['zoomIn', 'zoomOut'].forEach(id => document.getElementById(id)?.addEventListener('click', () => setFit(false)));
   }
-  document.addEventListener('DOMContentLoaded', () => { navigation(); reading(); homeTopics(); chartTools(); });
+  document.addEventListener('DOMContentLoaded', () => { navigation(); reading(); chartTools(); });
   window.StarSiteTools = { entries, data, element, link, read, write, renderResults };
 })();
