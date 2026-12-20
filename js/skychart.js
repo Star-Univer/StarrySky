@@ -68,9 +68,18 @@ window.SkyChart = (function () {
       groups.push({ id: s.id === 'ziwei' ? '紫微垣' : s.id === 'taiwei' ? '太微垣' : '天市垣', label: s.name + ' · ' + s.alias, mark: '垣', system: s });
     });
 
+    /* 四象配色（2026-12-20 汲取 starry_sky_atlas）：青 / 玄 / 白 / 赤；三垣用星表里的系统色 */
+    var GROUP_COLOR = { '东方苍龙': '#63b79b', '北方玄武': '#5fa8cf', '西方白虎': '#eef5ff', '南方朱雀': '#de7a60' };
     groups.forEach(function (g) {
       var sec = h('div', 'chart-sec');
-      sec.appendChild(h('div', 'chart-sec-head', '<span class="chart-sec-mark">' + g.mark + '</span>' + esc(g.label)));
+      var col = g.system ? (g.system.color || '#a8482f') : (GROUP_COLOR[g.id] || '#7cc8ec');
+      var mark = h('span', 'chart-sec-mark', esc(g.mark));
+      mark.style.background = col;
+      mark.style.color = '#05101f';
+      var head = h('div', 'chart-sec-head');
+      head.appendChild(mark);
+      head.appendChild(doc.createTextNode(g.label));
+      sec.appendChild(head);
 
       var ul = h('ul', 'chart-xiu-list');
 
@@ -748,7 +757,9 @@ window.SkyChart = (function () {
       el.list.querySelectorAll('.chart-xiu').forEach(function (b) {
         var key = b.getAttribute('data-xiu') || '';
         var d = LORE.MANSIONS[key];
-        var hay = (key + ' ' + (d ? d.pinyin + ' ' + d.en + ' ' + d.group + ' ' + d.record : '')).toLowerCase();
+        var sy = LORE.SYSTEMS.filter(function (s) { return s.name === key; })[0];
+        var hay = (key + ' ' + (d ? d.pinyin + ' ' + d.en + ' ' + d.group + ' ' + d.record : '') + ' ' +
+          (sy ? sy.alias + ' ' + sy.intro + ' ' + sy.range + ' ' + sy.record : '')).toLowerCase();
         var hit = !q || hay.indexOf(q) >= 0;
         b.parentNode.style.display = hit ? '' : 'none';
       });
@@ -770,6 +781,10 @@ window.SkyChart = (function () {
       if (full) { show(full.full, true); return; }
       var alias = LORE.ALIAS[q];
       if (alias && LORE.MANSIONS[alias]) { show(alias, true); return; }
+      var sysHit = LORE.SYSTEMS.filter(function (s) {
+        return s.name === q || s.name.indexOf(q) >= 0 || (s.alias || '').indexOf(q) >= 0;
+      })[0];
+      if (sysHit) { showSystem(sysHit); return; }
       var fuzzy = Object.keys(LORE.MANSIONS).filter(function (k) {
         return k.indexOf(q) >= 0 || (LORE.MANSIONS[k].en || '').toLowerCase().indexOf(q.toLowerCase()) >= 0;
       })[0];

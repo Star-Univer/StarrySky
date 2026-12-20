@@ -529,11 +529,11 @@ window.OfficialStarLore = (function () {
       deepsky: ['M42 猎户座大星云', 'M43 德梅兰星云', '马头星云 Barnard 33', '火焰星云 NGC 2024', 'NGC 1977 奔跑的人星云', 'M78 反射星云']
     },
     '井宿': {
-      pinyin: 'Jǐng Xiù', en: '双子座 μ、γ、ν、ξ 等', group: '西方白虎', season: '冬', stars: 33,
+      pinyin: 'Jǐng Xiù', en: '双子座 μ、γ、ν、ξ 等', group: '南方朱雀', season: '冬', stars: 33,
       dushu: '三十三度',
       record: '东井八星，天之南门，黄道所经，天之亭候，主水衡事，法令所取平也。',
       recordSrc: '《晋书·天文志》',
-      mean: '井宿八星排列如"井"字，故称"东井"，是白虎的前足。' +
+      mean: '井宿八星排列如"井"字，故称"东井"，是南方朱雀的头冠。' +
         '它是"天之南门"，黄道从这里经过，' +
         '又是"天之亭候"——掌管水衡（水利、度量衡）与法令公平。' +
         '因为井宿正在黄道上，日月五星常在此穿行，' +
@@ -553,7 +553,7 @@ window.OfficialStarLore = (function () {
       deepsky: ['M35 疏散星团（双子座，约 1 亿年）', 'NGC 2158 密集的老年疏散星团', '爱斯基摩星云 NGC 2392', '双子座流星雨辐射点']
     },
     '鬼宿': {
-      pinyin: 'Guǐ Xiù', en: '巨蟹座 · M44 蜂巢星团', group: '西方白虎', season: '冬', stars: 4,
+      pinyin: 'Guǐ Xiù', en: '巨蟹座 · M44 蜂巢星团', group: '南方朱雀', season: '冬', stars: 4,
       dushu: '二度',
       record: '舆鬼五星，天目也，主视明察奸谋。中央星，积尸气也，主祠祀。',
       recordSrc: '《晋书·天文志》',
@@ -580,7 +580,7 @@ window.OfficialStarLore = (function () {
       deepsky: ['M44 蜂巢星团', 'M67 最古老的疏散星团之一（约 40 亿年）', '巨蟹座 ι 是美丽的双星']
     },
     '柳宿': {
-      pinyin: 'Liǔ Xiù', en: '长蛇座 δ 等八星', group: '西方白虎', season: '春', stars: 8,
+      pinyin: 'Liǔ Xiù', en: '长蛇座 δ 等八星', group: '南方朱雀', season: '春', stars: 8,
       dushu: '十五度',
       record: '柳八星，天之厨宰也，主尚食，和滋味。',
       recordSrc: '《晋书·天文志》',
@@ -602,7 +602,7 @@ window.OfficialStarLore = (function () {
       deepsky: ['M48 疏散星团（长蛇座）', 'NGC 3242 木星幽灵星云', '长蛇座与狮子座交界处的星系群']
     },
     '星宿': {
-      pinyin: 'Xīng Xiù', en: '长蛇座 α · 星宿一', group: '西方白虎', season: '春', stars: 7,
+      pinyin: 'Xīng Xiù', en: '长蛇座 α · 星宿一', group: '南方朱雀', season: '春', stars: 7,
       dushu: '七度',
       record: '七星，一名天都，主衣裳文绣，又主急事、边兵。',
       recordSrc: '《晋书·天文志》',
@@ -626,7 +626,7 @@ window.OfficialStarLore = (function () {
       deepsky: ['M48 疏散星团', 'NGC 3242 木星幽灵星云', 'NGC 2613 螺旋星系']
     },
     '张宿': {
-      pinyin: 'Zhāng Xiù', en: '长蛇座 υ1 等六星', group: '西方白虎', season: '春', stars: 6,
+      pinyin: 'Zhāng Xiù', en: '长蛇座 υ1 等六星', group: '南方朱雀', season: '春', stars: 6,
       dushu: '十八度',
       record: '张六星，主珍宝、宗庙所用及衣服，又主天厨饮食赏赉之事。',
       recordSrc: '《晋书·天文志》',
@@ -647,7 +647,7 @@ window.OfficialStarLore = (function () {
       deepsky: ['M83 南风车星系（长蛇座，美丽的正面螺旋星系）', 'NGC 3242 木星幽灵星云', 'NGC 3621 螺旋星系']
     },
     '翼宿': {
-      pinyin: 'Yì Xiù', en: '巨爵座 α 等二十二星', group: '西方白虎', season: '春', stars: 22,
+      pinyin: 'Yì Xiù', en: '巨爵座 α 等二十二星', group: '南方朱雀', season: '春', stars: 22,
       dushu: '十八度',
       record: '翼二十二星，天之乐府，俳倡也，又主夷狄、远客、负海之宾。',
       recordSrc: '《晋书·天文志》',
@@ -670,7 +670,7 @@ window.OfficialStarLore = (function () {
       deepsky: ['NGC 4038 / 4039 触须星系（著名的碰撞星系对，位于乌鸦座）', 'NGC 3981 螺旋星系', '巨爵座矮星系']
     },
     '轸宿': {
-      pinyin: 'Zhěn Xiù', en: '乌鸦座 γ、β、δ、ε', group: '西方白虎', season: '春', stars: 4,
+      pinyin: 'Zhěn Xiù', en: '乌鸦座 γ、β、δ、ε', group: '南方朱雀', season: '春', stars: 4,
       dushu: '十七度',
       record: '轸四星，主冢宰辅臣也，主车骑，又主风、主死丧。',
       recordSrc: '《晋书·天文志》',

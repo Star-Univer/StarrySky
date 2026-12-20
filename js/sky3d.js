@@ -603,6 +603,14 @@ window.Sky3D = (function () {
 
   function toggle() { setOn(!state.on); }
 
+  /* 重置三维视角（供顶部「重置」按钮调用） */
+  function reset() {
+    state.yaw = 201.3;
+    state.pitch = -8;
+    state.fov = 78;
+    if (state.on) schedule();
+  }
+
   function setActive(name) {
     state.active = name || null;
     if (state.on) schedule();
@@ -646,5 +654,6 @@ window.Sky3D = (function () {
     isOn: function () { return state.on; },
     setActive: setActive,
     zoom: zoom,
+    reset: reset,
   };
 })();
