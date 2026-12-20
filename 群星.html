@@ -161,6 +161,28 @@
   .obj-orb.phenom { width: 58px; height: 58px; background: radial-gradient(circle at 30% 30%, #ffd6f5, #c084fc 55%, #3a1c5a) !important; box-shadow: inset -10px -8px 18px rgba(0, 0, 0, .45), 0 0 24px rgba(230, 150, 255, .35) !important; }
   .obj-modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .obj-tag { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(140, 180, 240, .2); font-size: .62rem; color: var(--ink-dim); }
+
+  /* ===== 观测清单抽屉 ===== */
+  .catalog-list-count { display: inline-block; min-width: 1.1em; margin-left: 2px; color: var(--pink); font-weight: 700; }
+  .obs-drawer { position: fixed; inset: 0; z-index: 88; }
+  .obs-drawer[hidden] { display: none; }
+  .obs-drawer-bg { position: absolute; inset: 0; background: rgba(3, 4, 15, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .obs-drawer-panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(420px, 92vw); overflow: auto; padding: 26px 22px 22px; background: #0a1122; border-left: 1px solid rgba(140, 180, 240, .28); box-shadow: -24px 0 70px rgba(0, 0, 0, .55); }
+  .obs-drawer-x { position: absolute; right: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: rgba(8, 12, 26, .8); color: var(--ink-dim); font-size: 1.1rem; cursor: pointer; }
+  .obs-kicker { margin: 0 0 4px; font-size: .56rem; letter-spacing: .2em; color: var(--blue-soft); }
+  .obs-drawer-panel h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.3rem; letter-spacing: .08em; }
+  .obs-sub { margin: 0 0 14px; font-size: .72rem; line-height: 1.8; color: var(--ink-dim); }
+  .obs-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .obs-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 18, 32, .5); }
+  .obs-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .obs-item b { font-family: var(--font-display); font-size: .9rem; letter-spacing: .04em; color: var(--ink); cursor: pointer; }
+  .obs-item-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .obs-item-btns button { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-dim); font: inherit; font-size: .6rem; cursor: pointer; }
+  .obs-item-btns button:hover { color: var(--ink); border-color: var(--line-strong); }
+  .obs-item-meta { margin: 2px 0 0; font-size: .62rem; color: var(--ink-faint); }
+  .obs-item p { margin: 4px 0 0; font-size: .7rem; line-height: 1.7; color: var(--ink-dim); }
+  .obs-empty { padding: 18px 0; text-align: center; font-size: .76rem; color: var(--ink-faint); }
+  .obs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
@@ -203,6 +225,7 @@
         <p class="catalog-sub">160 个天体与天区 · 搜索、筛选、排序，点开看细节，喜欢就收藏</p>
       </div>
       <div class="catalog-head-btns">
+        <button class="catalog-all" id="catalogListBtn" type="button">观测清单 <span id="catalogListCount">0</span></button>
         <button class="catalog-all" id="catalogRandom" type="button">随机一个 ✦</button>
         <button class="catalog-all" id="catalogExport" type="button">↓ 导出 CSV</button>
         <button class="catalog-all" id="catalogReset" type="button">↺ 重置筛选</button>
@@ -219,6 +242,12 @@
         <option value="category">按类别</option>
         <option value="type">按类型</option>
         <option value="bright">按视星等</option>
+      </select>
+      <select class="catalog-select" id="catalogRegion" aria-label="按星座区域筛选" hidden>
+        <option value="all">全部区域</option>
+        <option value="北天">北天</option>
+        <option value="南天">南天</option>
+        <option value="天赤道附近">天赤道附近</option>
       </select>
     </div>
     <div class="catalog-filters" id="catalogFilters">
@@ -650,6 +679,21 @@
       </div>
     </div>
   </article>
+</div>
+<div class="obs-drawer" id="obsDrawer" hidden>
+  <div class="obs-drawer-bg" data-obs-close></div>
+  <aside class="obs-drawer-panel" role="dialog" aria-modal="true" aria-label="观测清单">
+    <button class="obs-drawer-x" type="button" data-obs-close aria-label="关闭">×</button>
+    <p class="obs-kicker">OBSERVING LIST</p>
+    <h3>观测清单</h3>
+    <p class="obs-sub">从图鉴里点 ♡ 收藏的天体会出现在这里，出行前可以复制一份带走。</p>
+    <div class="obs-items" id="obsItems"></div>
+    <div class="obs-actions">
+      <button class="obj-btn obj-btn-fav" id="obsCopy" type="button">复制清单</button>
+      <button class="obj-btn" id="obsClear" type="button">清空清单</button>
+      <button class="obj-btn" type="button" data-obs-close>关闭</button>
+    </div>
+  </aside>
 </div>
 <script src="assets/star-catalog.js"></script>
 <script src="js/star-catalog.js"></script>

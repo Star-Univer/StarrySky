@@ -1867,23 +1867,31 @@ html[data-user-color-scheme="dark"] .paper-stage svg .chart-title rect {
   .sg-seasons button:hover, .sg-seasons button.is-on { border-color: var(--seal); color: var(--seal-deep); background: var(--hover); }
 </style>
 <style>
-  /* ===== 现代星图页签 ===== */
+  /* ===== 现代星图页签（2026-12-20 升级） ===== */
   .sm-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; padding: 14px 20px 18px; }
-  .sm-box { position: relative; border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 45%, rgba(50, 80, 150, .3), transparent 70%), #050a16; overflow: hidden; min-height: 230px; }
-  .sm-box canvas { display: block; width: 100%; height: 240px; cursor: grab; touch-action: none; }
-  .sm-box canvas:active { cursor: grabbing; }
-  .sm-controls { position: absolute; left: 10px; top: 10px; display: flex; gap: 4px; flex-wrap: wrap; }
-  .sm-controls button { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: rgba(8, 14, 28, .65); color: var(--ink-2); font: inherit; font-size: .6rem; cursor: pointer; }
-  .sm-controls button:hover { color: var(--ink-0); border-color: var(--line-strong); }
-  .sm-controls button.is-on { border-color: var(--seal); color: var(--seal-deep); background: var(--hover); }
-  .sm-hint { position: absolute; left: 12px; bottom: 8px; font-size: .58rem; letter-spacing: .08em; color: var(--ink-3); pointer-events: none; }
+  .sm-box { border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 45%, rgba(50, 80, 150, .3), transparent 70%), #050a16; overflow: hidden; min-height: 230px; display: flex; flex-direction: column; }
+  .sm-ctrl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border-bottom: 1px solid rgba(140, 180, 240, .12); }
+  .sm-hemi, .sm-toggles { display: flex; gap: 4px; flex-wrap: wrap; }
+  .sm-ctrl button { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(8, 14, 28, .65); color: var(--ink-2); font: inherit; font-size: .6rem; cursor: pointer; }
+  .sm-ctrl button:hover { color: var(--ink-0); border-color: var(--line-strong); }
+  .sm-ctrl button.is-on { border-color: var(--seal); color: var(--seal-deep); background: var(--hover); }
+  .sm-ctrl .sm-reset { margin-left: auto; }
+  .sm-canvas-wrap { position: relative; flex: 1 1 auto; min-height: 200px; }
+  .sm-canvas-wrap canvas { display: block; width: 100%; height: 230px; cursor: grab; touch-action: none; }
+  .sm-canvas-wrap canvas:active { cursor: grabbing; }
+  .sm-hover { position: absolute; z-index: 3; padding: 3px 8px; border-radius: 8px; background: rgba(6, 10, 22, .92); border: 1px solid var(--line); font-size: .64rem; color: var(--ink-0); pointer-events: none; white-space: nowrap; }
+  .sm-mag { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 7px 12px; border-top: 1px solid rgba(140, 180, 240, .12); font-size: .62rem; color: var(--ink-2); }
+  .sm-mag label { display: inline-flex; align-items: center; gap: 6px; }
+  .sm-mag input { width: 110px; accent-color: var(--seal); }
+  .sm-mag output { color: var(--seal-deep); min-width: 3.2em; }
+  .sm-hint { margin-left: auto; color: var(--ink-3); font-size: .58rem; letter-spacing: .06em; }
   .sm-info { min-width: 0; }
   .sm-kicker { margin: 0 0 6px; font-size: .54rem; letter-spacing: .16em; color: var(--seal); }
   .sm-info h4 { margin: 0 0 6px; font-family: var(--font-display, var(--serif)); font-size: 1.05rem; letter-spacing: .06em; color: var(--ink-0); }
   .sm-info p { margin: 0 0 10px; font-size: .78rem; line-height: 1.85; color: var(--ink-2); }
   .sm-link { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--seal-deep); font-size: .68rem; letter-spacing: .06em; text-decoration: none; }
   .sm-link:hover { border-color: var(--seal); color: var(--ink-0); }
-  @media (max-width: 760px) { .sm-wrap { grid-template-columns: 1fr; } .sm-box canvas { height: 200px; } }
+  @media (max-width: 760px) { .sm-wrap { grid-template-columns: 1fr; } .sm-canvas-wrap canvas { height: 200px; } }
 </style>
 </head>
 

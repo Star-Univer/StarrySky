@@ -206,6 +206,18 @@
   .path-card em { font-style: normal; font-size: .72rem; line-height: 1.75; color: var(--ink-dim); }
   .path-card i { margin-top: 4px; font-style: normal; font-size: .68rem; color: var(--pink); }
   @media (max-width: 700px) { .learn-path-grid { grid-template-columns: 1fr; } }
+  /* ===== 恒星光谱型 + 生命周期（2026-12-20） ===== */
+  .stellar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .stellar-h { margin: 0 0 8px; font-family: var(--font-display); font-size: .92rem; letter-spacing: .08em; color: var(--ink); }
+  .spec-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; }
+  .spec-btn { padding: 7px 0; border-radius: 10px; border: 0; font: inherit; font-family: var(--font-display); font-weight: 800; font-size: .9rem; cursor: pointer; color: #06101f; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+  .spec-btn:hover, .spec-btn.is-on { transform: translateY(-2px); box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
+  .life-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .life-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 22, 38, .5); color: var(--ink-dim); font: inherit; font-size: .68rem; cursor: pointer; }
+  .life-btn:hover, .life-btn.is-on { border-color: var(--blue-soft); color: var(--ink); background: rgba(124, 200, 236, .1); }
+  .stellar-info { min-height: 3.4em; margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 18, 32, .45); font-size: .76rem; line-height: 1.8; color: var(--ink-dim); }
+  .stellar-info b { color: var(--ink); }
+  @media (max-width: 760px) { .stellar-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -280,6 +292,30 @@
   </div>
 </section>
 
+
+
+<!-- ===== 恒星光谱型 + 生命周期 ===== -->
+<section class="learn-band" id="stellar">
+  <div class="learn-head">
+    <div>
+      <p class="learn-eyebrow">STARLIGHT · SPECTRA &amp; LIVES</p>
+      <h2 class="learn-title">恒星的光谱与一生</h2>
+      <p class="learn-sub">点一点光谱型和生命周期里的按钮，看它们各自代表什么。</p>
+    </div>
+  </div>
+  <div class="stellar-grid">
+    <div class="stellar-col">
+      <h3 class="stellar-h">光谱型（O B A F G K M）</h3>
+      <div class="spec-strip" id="specStrip"></div>
+      <p class="stellar-info" id="specInfo"></p>
+    </div>
+    <div class="stellar-col">
+      <h3 class="stellar-h">恒星生命周期</h3>
+      <div class="life-strip" id="lifeStrip"></div>
+      <p class="stellar-info" id="lifeInfo"></p>
+    </div>
+  </div>
+</section>
 
 <div class="read-modal" id="readModal" hidden>
   <div class="read-modal-bg" data-read-close></div>
@@ -404,5 +440,7 @@
 
 <script src="assets/learning-data.js"></script>
 <script src="js/learning.js"></script>
+<script src="assets/stellar-data.js"></script>
+<script src="js/stellar.js"></script>
 </body>
 </html>

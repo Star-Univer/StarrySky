@@ -25,6 +25,11 @@
   var elExport = document.getElementById('catalogExport');
   var elReset = document.getElementById('catalogReset');
   var modal = document.getElementById('objModal');
+  var elListBtn = document.getElementById('catalogListBtn');
+  var elListCount = document.getElementById('catalogListCount');
+  var elRegion = document.getElementById('catalogRegion');
+  var drawer = document.getElementById('obsDrawer');
+  var obsItems = document.getElementById('obsItems');
 
   var CATS = { stars: '恒星', constellations: '星座', solar: '太阳系', deep: '深空天体', phenomena: '天象' };
   var ICONS = { stars: '✦', constellations: '✧', solar: '🪐', deep: '◉', phenomena: '☄' };
@@ -37,7 +42,7 @@
   };
 
   var state = {
-    cat: 'all', type: 'all', sort: 'name', query: '', page: 1,
+    cat: 'all', type: 'all', sort: 'name', query: '', page: 1, region: 'all',
     fav: new Set(loadFav()), current: null
   };
 
@@ -63,6 +68,7 @@
         return false;
       }
       if (state.type !== 'all' && o.type !== state.type && o.subtype !== state.type) return false;
+      if (state.cat === 'constellations' && state.region !== 'all' && o.region !== state.region) return false;
       if (q) {
         var hay = norm([o.name, o.english, o.type, o.subtype, o.constellation, o.region,
           o.abbr, o.season, o.description, (o.tags || []).join(' ')].join(' '));
@@ -203,6 +209,75 @@
     }
     if (elPager) elPager.innerHTML = pagerHtml(state.page, totalPages);
     renderChips();
+    if (elRegion) elRegion.hidden = state.cat !== 'constellations';
+    if (elListCount) elListCount.textContent = state.fav.size;
+    if (drawer && !drawer.hidden) renderList();
+  }
+
+  function findObj(id) {
+    for (var i = 0; i < DATA.length; i++) if (DATA[i].id === id) return DATA[i];
+    return null;
+  }
+
+  function renderList() {
+    if (!obsItems) return;
+    var ids = Array.from(state.fav);
+    if (!ids.length) {
+      obsItems.innerHTML = '<p class="obs-empty">清单还是空的：在图鉴里点 ♡ 把想看的对象加进来。</p>';
+      return;
+    }
+    obsItems.innerHTML = ids.map(function (id) {
+      var o = findObj(id);
+      if (!o) return '';
+      return '<div class="obs-item">' +
+        '<div class="obs-item-top"><b data-obs-open="' + esc(id) + '">' + esc(o.name) + '</b>' +
+        '<span class="obs-item-btns"><button type="button" data-obs-open="' + esc(id) + '">看 →</button>' +
+        '<button type="button" data-obs-remove="' + esc(id) + '">移除</button></span></div>' +
+        '<p class="obs-item-meta">' + esc((CATS[o.category] || '') + ' · ' + (o.type || '')) + '</p>' +
+        '<p>' + esc(o.description) + '</p></div>';
+    }).join('');
+  }
+
+  function openDrawer() {
+    if (!drawer) return;
+    renderList();
+    drawer.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function copyListText() {
+    var ids = Array.from(state.fav);
+    var btn = document.getElementById('obsCopy');
+    if (!ids.length) {
+      if (btn) { btn.textContent = '清单是空的'; setTimeout(function () { if (btn) btn.textContent = '复制清单'; }, 1500); }
+      return;
+    }
+    var lines = ['观测清单（' + ids.length + ' 项）', ''];
+    ids.forEach(function (id, i) {
+      var o = findObj(id);
+      if (o) lines.push((i + 1) + '. ' + o.name + '（' + (o.type || '') + '）— ' + (o.description || ''));
+    });
+    var text = lines.join('\n');
+    function ok() { if (btn) { btn.textContent = '✓ 已复制'; setTimeout(function () { if (btn) btn.textContent = '复制清单'; }, 1600); } }
+    function fb() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok();
+      } catch (e) { if (btn) btn.textContent = '复制失败'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fb);
+    else fb();
+  }
+  function clearList() {
+    state.fav.clear();
+    saveFav();
+    render();
+    renderList();
   }
 
   function openObject(id) {
@@ -321,7 +396,8 @@
   if (elFilters) elFilters.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]');
     if (!b) return;
-    state.cat = b.getAttribute('data-cat'); state.type = 'all'; state.page = 1;
+    state.cat = b.getAttribute('data-cat'); state.type = 'all'; state.page = 1; state.region = 'all';
+    if (elRegion) elRegion.value = 'all';
     updateTypeOptions(); render();
   });
   if (elType) elType.addEventListener('change', function () {
@@ -330,6 +406,10 @@
   if (elSort) elSort.addEventListener('change', function () {
     state.sort = elSort.value; state.page = 1; render();
   });
+  if (elRegion) elRegion.addEventListener('change', function () {
+    state.region = elRegion.value; state.page = 1; render();
+  });
+  if (elListBtn) elListBtn.addEventListener('click', openDrawer);
   if (elPager) elPager.addEventListener('click', function (e) {
     var b = e.target.closest('[data-page]');
     if (!b || b.disabled) return;
@@ -356,9 +436,10 @@
   });
   if (elExport) elExport.addEventListener('click', exportCsv);
   if (elReset) elReset.addEventListener('click', function () {
-    state.cat = 'all'; state.type = 'all'; state.sort = 'name'; state.query = ''; state.page = 1;
+    state.cat = 'all'; state.type = 'all'; state.sort = 'name'; state.query = ''; state.page = 1; state.region = 'all';
     if (elSearch) elSearch.value = '';
     if (elSort) elSort.value = 'name';
+    if (elRegion) { elRegion.value = 'all'; elRegion.hidden = true; }
     updateTypeOptions(); render();
   });
 
@@ -374,10 +455,26 @@
     if (rbtn) rbtn.addEventListener('click', openRelated);
     var cbtn = document.getElementById('objModalCopy');
     if (cbtn) cbtn.addEventListener('click', copyLink);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !modal.hidden) closeObject();
-    });
   }
+  if (drawer) {
+    drawer.addEventListener('click', function (e) {
+      var open = e.target.closest('[data-obs-open]');
+      if (open) { closeDrawer(); openObject(open.getAttribute('data-obs-open')); return; }
+      var rm = e.target.closest('[data-obs-remove]');
+      if (rm) { toggleFav(rm.getAttribute('data-obs-remove')); return; }
+      if (e.target.closest('[data-obs-close]') || e.target.classList.contains('obs-drawer-bg')) closeDrawer();
+    });
+    var copyBtn = document.getElementById('obsCopy');
+    if (copyBtn) copyBtn.addEventListener('click', copyListText);
+    var clearBtn = document.getElementById('obsClear');
+    if (clearBtn) clearBtn.addEventListener('click', clearList);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (modal && !modal.hidden) closeObject();
+      else if (drawer && !drawer.hidden) closeDrawer();
+    }
+  });
 
   /* 深链：#atlas=<id> 直接打开详情 */
   function openFromHash() {
