@@ -916,6 +916,14 @@ window.SkyChart = (function () {
       inlineChart();
     }
 
+    /* 支持 古星图.html?xiu=角宿 深链（全站搜索 / 主题探索用） */
+    if (!el.mask) {
+      var requestedXiu = new URLSearchParams(location.search).get('xiu');
+      var requestedSystem = LORE.SYSTEMS.filter(function (s) { return s.name === requestedXiu; })[0];
+      if (requestedXiu && LORE.MANSIONS[requestedXiu]) show(requestedXiu, true);
+      else if (requestedSystem) showSystem(requestedSystem);
+    }
+
     /* 对外暴露，方便首页标题栏调用 */
     window.__openSkyChart = open;
   }

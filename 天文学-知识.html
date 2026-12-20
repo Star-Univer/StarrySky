@@ -15,6 +15,10 @@
   .glossary-item span { font-size: .76rem; line-height: 1.8; color: var(--ink-dim); }
   @media (max-width: 640px) { .glossary-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="css/site-ui.css">
+<script defer src="js/site-data.js"></script>
+<script defer src="js/site-index.js"></script>
+<script defer src="js/site-tools.js"></script>
 </head>
 <body>
 
@@ -1055,7 +1059,7 @@
   var host = document.getElementById('glossaryGrid');
   if (!host || !window.GLOSSARY) return;
   host.innerHTML = window.GLOSSARY.map(function (g) {
-    return '<div class="glossary-item"><strong>' + g.term + '</strong><span>' + g.definition + '</span></div>';
+    return '<div class="glossary-item" id="term-' + g.term + '"><strong>' + g.term + '</strong><span>' + g.definition + '</span></div>';
   }).join('');
 })();
 </script>
